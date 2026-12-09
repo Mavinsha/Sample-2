@@ -48,6 +48,13 @@ self-contained HTML file so the team can open it and compare.
 - Do not publish these pages as claude.ai artifacts (they carry K7 branding);
   deliver the HTML file.
 
+## Per-sample notes
+- Sample 05 (Countersign): typography comes from `sample-05-countersign/_src/typography.css`
+  (Archivo; H1 wide 112%, weight 800, tight; H2/H3/H4 normal width, weight 600;
+  body 17px / 1.6; eyebrow 13px uppercase +0.12em). No Executive/Architecture
+  view switch. Revise this sample one section at a time, changing only the
+  section under review.
+
 ## Build notes
 - The environment's network blocks cdn.jsdelivr.net and unpkg.com but allows npm.
   Bundle libraries into the file instead of linking a CDN

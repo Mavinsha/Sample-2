@@ -1,0 +1,98 @@
+/*
+  Archivo wide + heavy and tight
+
+  Add this in your <head> before the stylesheet:
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+*/
+
+:root {
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid sizes: mobile floor, scales with viewport, desktop cap */
+  --h1: clamp(2.5rem, 8vw, 6rem);        /* 40px to 96px */
+  --h2: clamp(1.75rem, 3.5vw, 2.25rem);  /* 28px to 36px */
+  --h3: clamp(1.375rem, 2.5vw, 1.75rem); /* 22px to 28px */
+  --h4: clamp(1.125rem, 2vw, 1.25rem);   /* 18px to 20px */
+  --body: 1.0625rem;                     /* 17px */
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--body);
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  max-width: 65ch; /* about 60 to 75 characters per line */
+}
+
+/* H1: wide, extra bold, tight. One per page. */
+h1 {
+  font-family: var(--font);
+  font-size: var(--h1);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0 0 0.35em;
+}
+
+/* H2: main sections. Normal width so it contrasts with the H1. */
+h2 {
+  font-family: var(--font);
+  font-size: var(--h2);
+  font-weight: 600;
+  font-stretch: 100%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 2.5em 0 0.5em;
+}
+
+/* H3: cards and subsections */
+h3 {
+  font-family: var(--font);
+  font-size: var(--h3);
+  font-weight: 600;
+  font-stretch: 100%;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 2em 0 0.5em;
+}
+
+/* H4: small groups, FAQs, sidebars, footer columns */
+h4 {
+  font-family: var(--font);
+  font-size: var(--h4);
+  font-weight: 600;
+  font-stretch: 100%;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin: 1.5em 0 0.4em;
+}
+
+/* Eyebrow label above a heading. Use a <p> or <span>, not a heading tag. */
+.eyebrow {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 1rem;
+}
+
+/* Hero: give the H1 room to breathe */
+.hero {
+  padding: clamp(3rem, 8vw, 7rem) 1.5rem;
+}
+
+.hero p {
+  font-size: 1.125rem; /* 18px */
+  margin: 1.25rem 0 0;
+}
