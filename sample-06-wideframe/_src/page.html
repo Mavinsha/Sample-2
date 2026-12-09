@@ -22,7 +22,7 @@
   --line-2:#303033;
   --text:#F5F4F1;
   --text-2:#A2A09B;
-  --text-3:#6E6C68;
+  --text-3:#8B8883;
   --k7:#EC6A23;
   --k7-2:#FF8A45;
   --k7-deep:#B9480F;
@@ -38,9 +38,9 @@ ul{list-style:none;margin:0;padding:0}
 :focus-visible{outline:2px solid var(--k7);outline-offset:3px}
 
 /* ---------- header ---------- */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .top-row{height:var(--top);display:flex;align-items:center;gap:24px;padding-inline:var(--gut)}
-.brand{display:flex;flex-shrink:0}
+.brand{display:flex;align-items:center;min-height:44px;flex-shrink:0}
 .logo{display:block;height:38px;width:auto}
 .primary{flex:1;align-self:stretch;min-width:0}
 .nav-list{display:flex;height:100%;justify-content:center}
@@ -73,7 +73,7 @@ ul{list-style:none;margin:0;padding:0}
 .chip-link{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--text-2)}
 .chip-link:hover{color:var(--text);border-color:var(--k7)}
 .top-cta{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.menu-btn{display:none;height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;font-weight:600;font-size:14px}
+.menu-btn{display:none;height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;font-weight:600;font-size:14px}
 .mobile-menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--top));overflow:auto}
 .mobile-menu .in{padding:6px var(--gut) 24px}
 .mm-item,.mm-link{display:block;border-bottom:1px solid var(--line)}
@@ -92,7 +92,9 @@ ul{list-style:none;margin:0;padding:0}
 
 /* ---------- buttons (text only) ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;font-stretch:104%;letter-spacing:.005em;white-space:nowrap;isolation:isolate;transition:translate .25s cubic-bezier(.3,.7,.3,1),background .2s,border-color .2s,color .2s}
-.btn-sm{height:42px;padding:0 20px;font-size:14.5px}
+.btn-sm{height:44px;padding:0 20px;font-size:15px}
+.btn:focus-visible{outline:2px solid var(--k7-2);outline-offset:3px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.45;pointer-events:none;animation:none}
 .btn-ghost{border:1px solid var(--line-2);color:var(--text)}
 .btn-ghost:hover{border-color:var(--text-2)}
 
@@ -127,7 +129,8 @@ ul{list-style:none;margin:0;padding:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(2rem,4vw,3.25rem)}
 
 /* ---------- responsive ---------- */
-@media (max-width:1240px){
+@media (max-width:1320px){.nav-link{padding:0 9px;font-size:14.5px}.nav-link::after{left:9px;right:9px}.top-row{gap:16px}}
+@media (max-width:1023px){
   .primary{display:none}
   .menu-btn{display:inline-flex;align-items:center}
   .top-row{justify-content:space-between}
@@ -156,7 +159,7 @@ ul{list-style:none;margin:0;padding:0}
     <a class="brand" href="#top" aria-label="K7 CyberSecurity home"><img class="logo" src="__LOGO_WHITE__" alt="K7 CyberSecurity" width="149" height="38"></a>
     <nav class="primary" aria-label="Primary"><ul class="nav-list" id="navList"></ul></nav>
     <div class="top-cta">
-      <a class="btn btn-fancy btn-sm" href="#"><span class="face"><span class="roll"><span>Request Trial</span><span aria-hidden="true">Request Trial</span></span></span></a>
+      <a class="btn btn-ghost btn-sm" href="#">Request Trial</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
     </div>
   </div>

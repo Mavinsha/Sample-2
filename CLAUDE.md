@@ -11,6 +11,8 @@ self-contained HTML file so the team can open it and compare.
   award image and the report image are placeholders until real assets arrive.
 
 ## Rules for every sample
+- **Pass `_shared/QUALITY-CHECKLIST.md`** (AI tells, typography, buttons/nav,
+  behaviour, content, performance/accessibility) before delivering any section.
 - **No arrows on buttons** — text-only buttons, including carousel controls
   ("Previous" / "Next") and "Learn More" links.
 - **Fully responsive, no empty side space on wide screens.** Content runs edge to edge
