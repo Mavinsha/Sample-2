@@ -53,6 +53,8 @@ self-contained HTML file so the team can open it and compare.
   112%, weight 800, tight; H2/H3/H4 normal width, weight 600; body 17px / 1.6;
   eyebrow 13px uppercase +0.12em). Built one section at a time: add or change only
   the section under review.
+  Dark theme; accent is the K7 logo orange #EC6A23, used solid only (no translucent
+  orange washes or glows over the dark background, which read as brown).
 
 ## Build notes
 - The environment's network blocks cdn.jsdelivr.net and unpkg.com but allows npm.

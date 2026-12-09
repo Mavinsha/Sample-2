@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified Endpoint-To-SOC Security Platform – K7 CyberSecurity</title>
+<meta name="description" content="K7 Seventh Sense™: Endpoint-To-SOC Security Platform backed by a Single Accountable Partner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/* ===== type spec (from _src/typography.css) ===== */
+/*TYPOGRAPHY*/
+
+/* ===== theme =====
+   Orange #EC6A23 (logo orange) is used solid only. No translucent orange
+   washes over the dark background: they turn brown. */
+:root{
+  --bg:#0B0B0C;
+  --bg-2:#111112;
+  --line:#232325;
+  --line-2:#303033;
+  --text:#F5F4F1;
+  --text-2:#A2A09B;
+  --text-3:#6E6C68;
+  --k7:#EC6A23;
+  --k7-2:#FF8A45;
+  --k7-deep:#B9480F;
+  --gut:clamp(16px,4.4vw,112px);
+  --top:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--k7);outline-offset:3px}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-row{height:var(--top);display:flex;align-items:center;gap:24px;padding-inline:var(--gut)}
+.brand{display:flex;flex-shrink:0}
+.logo{display:block;height:38px;width:auto}
+.primary{flex:1;align-self:stretch;min-width:0}
+.nav-list{display:flex;height:100%;justify-content:center}
+.nav-item{display:flex}
+.nav-link{display:flex;align-items:center;height:100%;padding:0 13px;font-size:15px;font-weight:500;color:var(--text-2);position:relative;white-space:nowrap;transition:color .2s}
+.nav-link:hover,.nav-item.open .nav-link{color:var(--text)}
+.nav-link::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--k7);transform:scaleX(0);transition:transform .2s}
+.nav-item.open .nav-link::after{transform:scaleX(1)}
+.panel{display:none;position:absolute;top:100%;left:var(--gut);right:var(--gut);z-index:40}
+.nav-item.open .panel{display:block;animation:drop .16s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.panel-in{background:var(--bg-2);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.mega{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:36px;padding:30px 32px 34px}
+.mega.has-intro{grid-template-columns:1.2fr 1fr 1.4fr}
+.mega-intro{padding:22px;border:1px solid var(--line);border-radius:8px}
+.mega-intro .lockup{font-size:22px}
+.mega-intro p{color:var(--text-2);font-size:14px;margin:8px 0 0}
+.grp-title,.grp-link{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin:0 0 14px}
+.grp-link{color:var(--text);padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.grp-link:hover{border-color:var(--k7)}
+.grp li a{display:block;padding:5px 0;font-size:15px;color:var(--text-2)}
+.grp li a:hover{color:var(--text)}
+.stack>.grp+.grp{margin-top:10px}
+.stack>.grp:not(.solo)+.grp.solo{margin-top:22px}
+.rowmenu{display:flex;flex-wrap:wrap;gap:10px;padding:20px 22px}
+.tile-link{flex:1 1 200px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:500;transition:border-color .2s}
+.tile-link:hover{border-color:var(--k7)}
+.tile-grp{flex:2 1 360px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-link{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--text-2)}
+.chip-link:hover{color:var(--text);border-color:var(--k7)}
+.top-cta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.menu-btn{display:none;height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;font-weight:600;font-size:14px}
+.mobile-menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--top));overflow:auto}
+.mobile-menu .in{padding:6px var(--gut) 24px}
+.mm-item,.mm-link{display:block;border-bottom:1px solid var(--line)}
+.mm-item summary,.mm-link{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:20px;font-weight:600;cursor:pointer}
+.mm-item summary::-webkit-details-marker{display:none}
+.mm-item summary::after{content:"+";color:var(--k7)}
+.mm-item[open] summary::after{content:"\2212"}
+.mm-body{padding-bottom:16px}
+.mm-body .grp{margin-bottom:14px}
+.mobile-menu .btn{width:100%;margin-top:20px}
+
+/* ---------- K7 lockup: mark sized from the text, so it scales as one unit ---------- */
+.lockup{display:inline-flex;align-items:center;gap:.3em;margin:0;font-weight:700;font-stretch:112%;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.lockup .mark{width:1.4em;height:1em;flex-shrink:0;transform:translateY(-.03em)}
+.lockup sup{font-size:.4em;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--text-2);vertical-align:.95em;line-height:0;margin-left:.08em}
+
+/* ---------- buttons (text only) ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;font-stretch:104%;letter-spacing:.005em;white-space:nowrap;isolation:isolate;transition:translate .25s cubic-bezier(.3,.7,.3,1),background .2s,border-color .2s,color .2s}
+.btn-sm{height:42px;padding:0 20px;font-size:14.5px}
+.btn-ghost{border:1px solid var(--line-2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text-2)}
+
+/* the fancy primary: rotating light on the rim, orange body, a sheen that
+   follows the pointer, and a label that rolls over on hover */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+.btn-fancy{padding:0;border-radius:999px;color:#fff;background:conic-gradient(from var(--spin),var(--k7-deep) 0deg,#FFD2B0 60deg,var(--k7) 120deg,var(--k7-deep) 200deg,#FFB27D 280deg,var(--k7-deep) 360deg);
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,138,69,.25);animation:spin 4s linear infinite}
+.btn-fancy .face{position:relative;flex:1;width:calc(100% - 3px);display:flex;align-items:center;justify-content:center;height:calc(100% - 3px);margin:1.5px;padding:0 30px;border-radius:inherit;overflow:hidden;
+  background:radial-gradient(120px 60px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.35),transparent 70%),linear-gradient(180deg,#F57A33,var(--k7) 55%,#D85A17)}
+.btn-fancy .face::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(120,35,0,.35)}
+.btn-fancy .face::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:sweep 3.6s ease-in-out infinite}
+.btn-fancy .roll{position:relative;display:block;height:1.2em;overflow:hidden;line-height:1.2}
+.btn-fancy .roll span{display:block;transition:transform .38s cubic-bezier(.6,0,.2,1)}
+.btn-fancy:hover .roll span{transform:translateY(-100%)}
+.btn-fancy:hover{box-shadow:0 14px 28px -14px rgba(0,0,0,.95),0 0 0 1px rgba(255,138,69,.45)}
+.btn-fancy.btn-sm .face{padding:0 20px}
+@keyframes spin{to{--spin:360deg}}
+@keyframes sweep{0%,55%{left:-60%}85%,100%{left:130%}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh / var(--z,1) - var(--top));display:flex;flex-direction:column;justify-content:center;padding:clamp(3rem,8vw,7rem) var(--gut);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-field{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(520px 380px at var(--hx,70%) var(--hy,40%),#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);mask-image:radial-gradient(520px 380px at var(--hx,70%) var(--hy,40%),#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);transition:-webkit-mask-position .2s}
+.hero .lockup{font-size:clamp(1.75rem,3.4vw,3rem);margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.hero h1{max-width:16ch;margin:0}
+.hero h1 .l1{display:block}
+.nw{white-space:nowrap}
+.hero h1 .l2{display:block;margin-top:.12em;font-size:.56em;font-weight:500;font-stretch:100%;letter-spacing:-.02em;line-height:1.08;color:var(--text-2)}
+.hero h1 .l2 b{font-weight:700;font-stretch:108%;color:var(--k7)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(2rem,4vw,3.25rem)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){
+  .primary{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .top-row{justify-content:space-between}
+}
+@media (max-width:640px){
+  .logo{height:32px}
+  .top-cta .btn{display:none}
+  .hero{min-height:0}
+  .hero h1 .l2{font-size:.62em}
+  .hero-actions .btn{flex:1 1 auto}
+  .hero-field{background-size:44px 44px}
+}
+@media (max-width:440px){.hero h1 .l1{font-stretch:100%}}
+@media (prefers-reduced-motion:reduce){
+  .btn-fancy,.btn-fancy .face::after{animation:none}
+}
+/*SHARED_CSS*/
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--k7);transform-origin:left;transform:scaleX(0);z-index:70;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="k7mark" viewBox="52 52 188 134"><polygon fill="#EC6A23" points="149.76 85.25 167.96 57.94 234.67 57.95 178.6 180.38 159.02 151.97 189.33 85.04 149.76 85.25"/><polygon fill="#F5F4F1" points="167.86 175.68 124.72 113.03 161.27 57.97 125.29 57.97 91.86 107.03 91.86 57.92 57.51 57.92 57.51 175.68 91.86 175.68 91.86 119.2 129.56 175.68 167.86 175.68"/></symbol></svg>
+
+<header class="topbar">
+  <div class="top-row">
+    <a class="brand" href="#top" aria-label="K7 CyberSecurity home"><img class="logo" src="__LOGO_WHITE__" alt="K7 CyberSecurity" width="149" height="38"></a>
+    <nav class="primary" aria-label="Primary"><ul class="nav-list" id="navList"></ul></nav>
+    <div class="top-cta">
+      <a class="btn btn-fancy btn-sm" href="#"><span class="face"><span class="roll"><span>Request Trial</span><span aria-hidden="true">Request Trial</span></span></span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden></div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-labelledby="heroTitle">
+  <div class="hero-field" aria-hidden="true"></div>
+
+  <p class="lockup"><svg class="mark" role="img" aria-label="K7"><use href="#k7mark"/></svg><span>Seventh Sense<sup>™</sup></span></p>
+
+  <h1 id="heroTitle"><span class="l1"><span class="nw">Endpoint-To-SOC</span> Security Platform</span> <span class="l2">backed by a <b>Single Accountable Partner</b></span></h1>
+
+  <div class="hero-actions">
+    <a class="btn btn-fancy" href="#platform"><span class="face"><span class="roll"><span>Explore Platform</span><span aria-hidden="true">Explore Platform</span></span></span></a>
+    <a class="btn btn-ghost" href="#">Request Trial</a>
+  </div>
+</section>
+</main>
+
+<script>
+const NAV=[
+  {label:'Platform',mega:true,intro:{title:'K7 Seventh Sense',text:'Endpoint-To-SOC Security Platform'},groups:[
+    {title:'Core',items:['K7 Seventh Sense MDR','K7 Seventh Sense XDR','K7 Seventh Sense EDR','K7 Seventh Sense EPP']},
+    {title:'Addons',items:['K7 Data Loss Protection','K7 Identity and Access Management','K7 Patch Management','K7 Advanced Endpoint Management','K7 Agentic SOC','K7 Log Retention','K7 File Security Monitoring']}]},
+  {label:'Solutions',mega:true,groups:[
+    {title:'Compliance Solutions',items:['ADHICS','CBUAE','DPDP']},
+    {title:'Industry Solutions',items:['BFSI','Education','Government','Healthcare','Manufacturing','Professional Services','Retail']},
+    {title:'Network Security Solutions',items:['K7 SD-WAN','K7 Next Generation Firewall','K7 VPN Concentrator','K7 Connect 500','K7 AAA']},
+    {title:'SMB',items:['K7 InfiniShield']},
+    {title:'File Security Solution',items:[]}]},
+  {label:'Services',mega:true,groups:[
+    {title:'Consulting Services',items:['K7 GRC','K7 vCISO','K7 Enterprise Risk Management','K7 Incident Response']},
+    {title:'Security Assessment Services',items:['K7 Cyber Defence Assessment','K7 Red Team Assessment','K7 VAPT']},
+    {title:'AI Security Services',items:['K7 AI Readiness Assessment','K7 AI Maturity Assessment']},
+    {title:'Managed Security Services',items:[]},
+    {title:'K7 ISAP',items:[]}]},
+  {label:'Partners',groups:[{items:['Integration Partners','Solution Partners','Distribution Partners']}]},
+  {label:'Resources',groups:[{items:['Insight','Research']},{title:'Media Room',items:['News','Press Releases','Events','Media Centre']}]},
+  {label:'Why K7',groups:[{title:'Competitor Comparison',items:['K7 vs CrowdStrike']},{items:['Certifications','Testimonials']}]},
+  {label:'About Us',groups:[{items:['About K7','Leadership','Careers','Contact Us']}]},
+  {label:'Support'}
+];
+const $=(s,r=document)=>r.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- nav ---------- */
+(function(){
+  const list=$('#navList');
+  const links=a=>'<ul>'+a.map(i=>`<li><a href="#">${i}</a></li>`).join('')+'</ul>';
+  const groupHTML=g=>{
+    if(!g.title) return `<div class="grp">${links(g.items)}</div>`;
+    if(!g.items.length) return `<div class="grp solo"><a class="grp-link" href="#">${g.title}</a></div>`;
+    return `<div class="grp"><p class="grp-title">${g.title}</p>${links(g.items)}</div>`;
+  };
+  const LOCK='<p class="lockup"><svg class="mark" role="img" aria-label="K7"><use href="#k7mark"/></svg><span>Seventh Sense<sup>™</sup></span></p>';
+  NAV.forEach((n,i)=>{
+    const li=document.createElement('li');li.className='nav-item';
+    if(!n.groups){li.innerHTML=`<a class="nav-link" href="#">${n.label}</a>`;list.appendChild(li);return;}
+    let inner;
+    if(n.mega){
+      const intro=n.intro?`<a class="mega-intro" href="#">${LOCK}<p>${n.intro.text}</p></a>`:'';
+      const full=n.groups.filter(g=>g.items.length),solo=n.groups.filter(g=>!g.items.length);
+      const cols=full.map(groupHTML);
+      if(solo.length){const last=cols.pop();cols.push(`<div class="stack">${last}${solo.map(groupHTML).join('')}</div>`);}
+      inner=`<div class="panel-in"><div class="mega${n.intro?' has-intro':''}">${intro}${cols.join('')}</div></div>`;
+    } else inner=`<div class="panel-in"><div class="rowmenu">${n.groups.map(g=>g.title?`<div class="tile-grp"><p class="grp-title">${g.title}</p><div class="chips">${g.items.map(x=>`<a class="chip-link" href="#">${x}</a>`).join('')}</div></div>`:g.items.map(x=>`<a class="tile-link" href="#">${x}</a>`).join('')).join('')}</div></div>`;
+    li.innerHTML=`<button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-controls="np${i}">${n.label}</button><div class="panel" id="np${i}">${inner}</div>`;
+    list.appendChild(li);
+  });
+  const items=[...list.querySelectorAll('.nav-item')];
+  const closeAll=ex=>items.forEach(li=>{if(li!==ex){li.classList.remove('open');li.querySelector('.nav-trigger')?.setAttribute('aria-expanded','false');}});
+  const canHover=matchMedia('(hover:hover)').matches;
+  items.forEach(li=>{
+    const b=li.querySelector('.nav-trigger');if(!b)return;let t;
+    const open=()=>{clearTimeout(t);closeAll(li);li.classList.add('open');b.setAttribute('aria-expanded','true');};
+    const close=()=>{li.classList.remove('open');b.setAttribute('aria-expanded','false');};
+    b.addEventListener('click',()=>li.classList.contains('open')?close():open());
+    if(canHover){li.addEventListener('mouseenter',open);li.addEventListener('mouseleave',()=>{t=setTimeout(close,160)});}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+  document.addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('.nav-item'))closeAll()});
+  const mm=$('#mobileMenu'),mb=$('#menuBtn');
+  mm.innerHTML='<div class="in">'+NAV.map(n=>{
+    if(!n.groups)return `<a class="mm-link" href="#">${n.label}</a>`;
+    const intro=n.intro?`<div class="grp"><a class="grp-link" href="#">${n.intro.title}</a></div>`:'';
+    return `<details class="mm-item"><summary>${n.label}</summary><div class="mm-body">${intro}${n.groups.map(groupHTML).join('')}</div></details>`;
+  }).join('')+'<a class="btn btn-fancy" href="#"><span class="face"><span class="roll"><span>Request Trial</span><span aria-hidden="true">Request Trial</span></span></span></a></div>';
+  mb.addEventListener('click',()=>{const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
+})();
+
+/* ---------- hero: grid lights up around the pointer; fancy button sheen tracks it ---------- */
+(function(){
+  const hero=$('#hero');
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--hx',(e.clientX-r.left)+'px');hero.style.setProperty('--hy',(e.clientY-r.top)+'px');});
+  }
+  document.querySelectorAll('.btn-fancy').forEach(b=>{
+    const f=b.querySelector('.face');
+    b.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    b.addEventListener('pointerleave',()=>{f.style.removeProperty('--mx');f.style.removeProperty('--my');});
+  });
+})();
+
+/*ICONS*/
+</script>
+<script>
+window.REVEAL='.hero .lockup,.hero h1,.hero-actions';
+/*SHARED_JS*/
+</script>
+</body>
+</html>
