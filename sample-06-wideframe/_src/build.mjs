@@ -17,5 +17,9 @@ page=page.replace('/*TYPOGRAPHY*/',()=>typo)
   .replace('/*SHARED_CSS*/',()=>fs.readFileSync(path.join(shared,'interactions.css'),'utf8'))
   .replace('/*SHARED_JS*/',()=>fs.readFileSync(path.join(shared,'interactions.js'),'utf8'))
   .split('__LOGO_WHITE__').join('data:image/svg+xml;base64,'+Buffer.from(logo).toString('base64'));
+const imgDir=path.join(here,'img');
+if(fs.existsSync(imgDir))for(const f of fs.readdirSync(imgDir)){const stem=f.replace(/\.[^.]+$/,''),ext=f.split('.').pop();
+  const mime={webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'}[ext];
+  page=page.split(`__IMG_${stem}__`).join(`data:${mime};base64,`+fs.readFileSync(path.join(imgDir,f)).toString('base64'));}
 const out=path.join(here,'..','Sample 06 · Wideframe - Index.html');
 fs.writeFileSync(out,page);console.log('icons',names.size,'bytes',page.length);
