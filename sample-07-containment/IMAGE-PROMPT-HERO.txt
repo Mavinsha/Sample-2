@@ -1,0 +1,48 @@
+SAMPLE 07 · HERO PRODUCT IMAGE (transparent PNG)
+=================================================
+
+Where it goes: hero, right-hand side, on the dark page background (#0B0B0D).
+The page lifts and enlarges it slightly on scroll.
+
+OUTPUT
+- PNG with a transparent background (alpha), no backdrop, no floor plane.
+- At least 3000 × 1800 px, landscape, with the laptop filling about 90% of the width.
+- A soft contact shadow under the laptop is fine, but on its own layer or very subtle.
+  It must fade to fully transparent.
+
+PROMPT
+Photo-real studio product shot of a modern premium laptop. The body is dark graphite
+anodised aluminium with a fine matte finish and crisp, slightly rounded edges. It is
+open at about 110 degrees and seen at a gentle three-quarter angle from the front-left,
+camera slightly above the keyboard. The screen faces the viewer almost flat-on.
+
+On the screen is a dark-mode enterprise security console in near-black (#0D0D10)
+with clean sans-serif type:
+- a left sidebar with a small orange-and-white K7 logo at the top and menu items
+  Overview (highlighted in solid orange #EC6A23), Endpoints, Incidents, Modules,
+  Compliance;
+- a main panel titled "Endpoint to SOC", showing a horizontal flow of five connected
+  nodes labelled Endpoint, Sensor, Platform, Agentic SOC, Managed SOC, joined by a
+  solid orange line;
+- below it, two cards: one listing Endpoints, Servers, Operational Technology and
+  Cloud, each with a small green "Protected" tag; the other a simple orange line chart.
+
+Lighting is soft, neutral and controlled, with a gentle rim light along the lid edge
+and the keyboard deck. The screen is evenly lit, with no glare and no reflections.
+Realistic materials, sharp focus, high detail, commercial product photography,
+isolated on a transparent background.
+
+NEGATIVE / AVOID
+People, hands, desk, room, plants, coffee cups or any environment. Reflections of
+windows or people. Coloured or neon glow, lens flare, bloom, light rays. Gradients
+or haze behind the laptop. Brand logos other than K7 (no Apple, Windows, Dell etc.).
+Stickers. Misspelled or garbled on-screen text. Extra keyboards. Warped perspective.
+Orange tint on the body. Busy or cluttered UI. Charts with numbers.
+
+NOTES FOR THE DESIGNER
+- If the generator cannot render the screen UI cleanly, generate the laptop with a
+  plain black screen instead. We place the live console on top in the page, so the
+  screen must be as flat-on and rectangular as possible.
+- Keep the K7 logo on screen small. We can composite the official logo from
+  _shared/brand/ if the generated one is not exact.
+- Export a second version with a plain black screen, so we can switch between them.
