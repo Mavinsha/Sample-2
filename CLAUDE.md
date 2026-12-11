@@ -58,6 +58,11 @@ self-contained HTML file so the team can open it and compare.
   Dark theme; accent is the K7 logo orange #EC6A23, used solid only (no translucent
   orange washes or glows over the dark background, which read as brown). Sharp edges
   everywhere (no rounded corners).
+- Sample 07: same as Sample 06 but rounded corners are allowed. Navigation is a
+  layered push-down drawer at the user's request (exception to the mega-menu rule):
+  colour layers drop in, the page pushes down to reveal the links (pane per top-level
+  item on desktop, accordion on mobile). Primary buttons use an "exploded" plate effect.
+  Keep motion quick and low friction: no effect may delay a click or navigation.
 
 ## Build notes
 - The environment's network blocks cdn.jsdelivr.net and unpkg.com but allows npm.
