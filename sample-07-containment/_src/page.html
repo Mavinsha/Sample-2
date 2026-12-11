@@ -452,8 +452,8 @@ html.lenis,html.lenis body{height:auto}
     <div class="stage-body">
       <div class="pass" id="pass">
         <div class="vendors" id="vendors">
-          <div class="vend" data-who="0"><b class="role">Endpoint vendor</b><p class="say">“Not our product.”</p></div>
           <div class="vend" data-who="1"><b class="role">Network vendor</b><p class="say">“Ask the endpoint team.”</p></div>
+          <div class="vend" data-who="0"><b class="role">Endpoint vendor</b><p class="say">“Not our product.”</p></div>
           <div class="vend" data-who="2"><b class="role">Log platform team</b><p class="say">“Our logs look fine.”</p></div>
           <div class="vend" data-who="3"><b class="role">Service provider</b><p class="say">“Outside our contract.”</p></div>
           <div class="vend k7" data-who="k7"><b class="role">K7 Security Operations Centre</b><p class="say">“We will handle this.”</p></div>
@@ -740,7 +740,7 @@ $('#track').innerHTML=CAPS.map(c=>`<article class="cpane"><div><span class="ic">
       <circle cx="60" cy="41" r="19" fill="${head}"/>
       ${k7?'<path d="M40 41c0-25 40-25 40 0" fill="none" stroke="#0B0B0D" stroke-width="5"/><rect x="35" y="36" width="9" height="15" rx="4" fill="#0B0B0D"/><rect x="76" y="36" width="9" height="15" rx="4" fill="#0B0B0D"/><path d="M40 50c2 9 9 12 17 12" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round"/><path d="M26 112l7-24h54l7 24z" fill="#26262C"/><use href="#k7mark" x="49" y="94" width="22" height="16"/>':HAIR[v]}
     </svg>`;};
-  const PHOTO=['__IMG_buck-1__','__IMG_buck-2__','__IMG_buck-3__','__IMG_buck-4__','__IMG_buck-5__'];
+  const PHOTO=['__IMG_buck-2__','__IMG_buck-1__','__IMG_buck-3__','__IMG_buck-4__','__IMG_buck-5__'];
   document.querySelectorAll('.vend').forEach((el,i)=>{const src=PHOTO[i];
     el.insertAdjacentHTML('beforeend',src.startsWith('data:')?`<img class="who photo" src="${src}" alt="">`:person(el.dataset.who==='k7'?'k7':+el.dataset.who));});
 })();
@@ -894,7 +894,7 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
       s.rr=s.fin?1:force||s.rr==null?raw:s.rr+(raw-s.rr)*.12;
       s.c=force?s.t:s.c+(s.t-s.c)*LERP;if(Math.abs(s.t-s.c)<.0004)s.c=s.t;
       if(force||Math.abs(s.c-(s.last??-1))>1e-4||(s.id==='coverage'&&Math.abs(s.rr-raw)>1e-4)){apply(s,s.c,false);s.last=s.c;}
-      if(s.id!=='hero'&&!s.fin&&s.c>=1&&s.el.getBoundingClientRect().bottom<-2)collapse(s);});
+      if(s.id!=='hero'&&s.id!=='coverage'&&!s.fin&&s.c>=1&&s.el.getBoundingClientRect().bottom<-2)collapse(s);});
     const vh=innerHeight/z,r=$('#reveal').getBoundingClientRect();rv.t=Math.max(rv.t,cl((vh*.85-r.top/z)/(r.height/z+vh*.25)));rv.c=force?rv.t:rv.c+(rv.t-rv.c)*.12;
     const n=Math.round(rv.c*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
     const b=$('#strata').getBoundingClientRect();st.t=Math.max(st.t,cl((vh*.95-b.top/z)/(vh*.6)));st.c=force?st.t:st.c+(st.t-st.c)*.1;strata(st.c);
