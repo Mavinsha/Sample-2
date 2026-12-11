@@ -10,6 +10,8 @@ const iconDir=path.join(nm,'lucide-static/icons');
 const names=new Set([...page.matchAll(/["'`]([a-z0-9]+(?:-[a-z0-9]+)*)["'`]/g)].map(m=>m[1]).filter(n=>fs.existsSync(path.join(iconDir,n+'.svg'))));
 const icons={};for(const n of names){icons[n]=fs.readFileSync(path.join(iconDir,n+'.svg'),'utf8').replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'').replace(/\s*\n\s*/g,'');}
 const logo=fs.readFileSync(path.join(shared,'brand/k7-logo-white.svg'),'utf8').replace(/viewBox="[^"]*"/,'viewBox="52 52 528 134"');
+const lenisFile=path.join(nm,'lenis/dist/lenis.min.js');
+if(page.includes('/*LENIS*/'))page=page.replace('/*LENIS*/',()=>fs.readFileSync(lenisFile,'utf8').replace(/\/\/# sourceMappingURL=.*$/m,''));
 page=page.replace('/*ICONS*/','const ICONS='+JSON.stringify(icons)+';')
   .replace('/*SHARED_CSS*/',()=>fs.readFileSync(path.join(shared,'interactions.css'),'utf8'))
   .replace('/*SHARED_JS*/',()=>fs.readFileSync(path.join(shared,'interactions.js'),'utf8'))

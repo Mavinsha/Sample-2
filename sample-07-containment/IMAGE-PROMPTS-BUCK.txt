@@ -1,0 +1,31 @@
+SAMPLE 07 · "THE BUCK STOPS HERE" PEOPLE (5 images)
+
+Use the same settings for all five, so they look like one set:
+- Photo-real, waist-up, facing the camera, transparent background (PNG).
+- Soft, even studio light. Neutral, muted clothing (greys, navy, black).
+- Portrait format, about 1200 × 1500 px. Person centred, cut off at the waist.
+- Avoid: logos, text, glow, desk, office background.
+
+Save them as buck-1.png ... buck-5.png in sample-07-containment/_src/img/.
+The page picks them up automatically on the next build.
+
+1  buck-1.png  Endpoint vendor
+   A man in his 40s in a grey blazer, shrugging with both palms up,
+   eyebrows raised, slightly dismissive expression.
+
+2  buck-2.png  Network vendor
+   A woman in her 30s in a navy shirt, pointing to her side as if to say
+   "ask someone else", mild shrug.
+
+3  buck-3.png  Log platform team
+   A man in his 30s with glasses and a dark sweater, arms crossed,
+   relaxed and unbothered expression.
+
+4  buck-4.png  Service provider
+   A woman in her 40s in a black jacket, holding both hands up at chest
+   height as if to say "not our job", polite but firm.
+
+5  buck-5.png  K7 Security Operations Centre
+   A confident security analyst in their 30s wearing a headset with a
+   microphone, dark shirt, looking straight at the camera, calm and focused,
+   one hand raised slightly as if saying "we've got this". Slight smile.
