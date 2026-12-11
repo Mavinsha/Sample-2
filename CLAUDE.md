@@ -61,7 +61,10 @@ self-contained HTML file so the team can open it and compare.
 - Sample 07: same as Sample 06 but rounded corners are allowed. Navigation is a
   layered push-down drawer at the user's request (exception to the mega-menu rule):
   colour layers drop in, the page pushes down to reveal the links (pane per top-level
-  item on desktop, accordion on mobile). Primary buttons use an "exploded" plate effect.
+  item on desktop, accordion on mobile). No Menu button on desktop (header items open
+  the drawer; mobile keeps an icon trigger); an X closes it; the header hides its menu
+  items while the drawer is open. Primary buttons use an arrow-reveal hover (user-requested
+  exception to the no-arrows rule, Sample 07 primary buttons only).
   Keep motion quick and low friction: no effect may delay a click or navigation.
 
 ## Build notes
