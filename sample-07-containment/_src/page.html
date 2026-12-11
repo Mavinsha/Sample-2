@@ -136,8 +136,8 @@ p{max-width:65ch}
 .hero h1 .l2{display:block;margin-top:.55em;font-size:.3em;font-weight:500;letter-spacing:-.005em;line-height:1.3;color:var(--text-2)}
 .hero h1 .l2 b{display:block;font-size:1.65em;font-weight:700;letter-spacing:-.03em;color:var(--k7)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(2rem,4vw,3rem)}
-.device{position:relative;z-index:1;width:100%;aspect-ratio:1000/600;will-change:transform;transform-origin:50% 60%}
-.device svg{display:block;width:100%;height:100%;overflow:visible}
+.device{position:relative;z-index:1;width:100%;will-change:transform;transform-origin:50% 60%}
+.device img{display:block;width:100%;height:auto}
 
 /* ---------- buck: people pass the buck ---------- */
 .pass{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
@@ -425,7 +425,7 @@ p{max-width:65ch}
           <a class="btn btn-line" href="#modules">Request Trial</a>
         </div>
       </div>
-      <div class="device" id="device" role="img" aria-label="A laptop running the K7 Seventh Sense console, showing the path from endpoint to SOC"></div>
+      <div class="device" id="device"><img src="__IMG_hero-laptop__" alt="Laptop showing the K7 Seventh Sense security console" width="1407" height="974" decoding="async"></div>
     </div>
   </div></div>
 </section>
@@ -705,46 +705,6 @@ const ic=n=>`<i data-lucide="${n}"></i>`;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const seg=(p,a,b)=>cl((p-a)/(b-a));
-
-/* ---------- hero device: laptop drawn in SVG, no background ---------- */
-$('#device').innerHTML=`<svg viewBox="0 0 1000 600" aria-hidden="true">
-  <defs>
-    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#18181c"/></linearGradient>
-    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c32"/><stop offset=".55" stop-color="#1c1c21"/><stop offset="1" stop-color="#0f0f12"/></linearGradient>
-    <radialGradient id="floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-    <clipPath id="scr"><rect x="150" y="30" width="700" height="420" rx="6"/></clipPath>
-  </defs>
-  <ellipse cx="500" cy="560" rx="520" ry="34" fill="url(#floor)"/>
-  <rect x="130" y="10" width="740" height="462" rx="24" fill="url(#lid)"/>
-  <rect x="131.5" y="11.5" width="737" height="459" rx="22.5" fill="none" stroke="#3a3a42" stroke-width="1.5"/>
-  <circle cx="500" cy="21" r="3.5" fill="#0b0b0d"/>
-  <g clip-path="url(#scr)">
-    <rect x="150" y="30" width="700" height="420" fill="#0D0D10"/>
-    <rect x="150" y="30" width="150" height="420" fill="#121216"/>
-    <use href="#k7mark" x="170" y="52" width="28" height="20"/>
-    <text x="212" y="67" font-family="Geist,sans-serif" font-size="13" font-weight="700" fill="#F5F4F1">Seventh Sense</text>
-    ${['Overview','Endpoints','Incidents','Modules','Compliance'].map((t,i)=>`<rect x="166" y="${98+i*36}" width="118" height="26" rx="7" fill="${i===0?'#EC6A23':'transparent'}"/><text x="178" y="${115+i*36}" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="${i===0?'#fff':'#8a8780'}">${t}</text>`).join('')}
-    <text x="324" y="66" font-family="Geist,sans-serif" font-size="15" font-weight="700" fill="#F5F4F1">Endpoint to SOC</text>
-    <rect x="320" y="84" width="510" height="150" rx="12" fill="#17171B"/>
-    <line x1="360" y1="170" x2="790" y2="170" stroke="#2b2b31" stroke-width="2"/>
-    <path id="flow" d="M360 170 L790 170" fill="none"/>
-    <line x1="360" y1="170" x2="790" y2="170" stroke="#EC6A23" stroke-width="3" stroke-dasharray="430" stroke-dashoffset="430"><animate attributeName="stroke-dashoffset" values="430;0;0" keyTimes="0;.6;1" dur="3.2s" repeatCount="indefinite"/></line>
-    ${['Endpoint','Sensor','Platform','Agentic SOC','Managed SOC'].map((t,i)=>{const x=360+i*107.5;return `<circle cx="${x}" cy="170" r="${i===4?10:8}" fill="${i===4?'#EC6A23':'#0D0D10'}" stroke="#EC6A23" stroke-width="2.5"/><text x="${x}" y="${i%2?142:204}" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#cfccc6">${t}</text>`;}).join('')}
-    <circle r="5" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear"><mpath href="#flow"/></animateMotion></circle>
-    <rect x="320" y="248" width="250" height="186" rx="12" fill="#17171B"/>
-    <text x="338" y="274" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#a9a6a0">Infrastructure</text>
-    ${['Endpoints','Servers','Operational Technology','Cloud'].map((t,i)=>`<text x="338" y="${304+i*32}" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#F5F4F1">${t}</text><rect x="482" y="${293+i*32}" width="70" height="16" rx="8" fill="#1f3a2c"/><text x="517" y="${305+i*32}" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" font-weight="700" fill="#6fd49f">Protected</text>`).join('')}
-    <rect x="584" y="248" width="246" height="186" rx="12" fill="#17171B"/>
-    <text x="602" y="274" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#a9a6a0">Detections</text>
-    <path d="M602 410 L620 392 L640 398 L660 370 L680 382 L700 350 L720 362 L740 330 L760 346 L780 318 L800 326 L812 310 L812 418 L602 418 Z" fill="#2a2a30"/>
-    <path d="M602 410 L620 392 L640 398 L660 370 L680 382 L700 350 L720 362 L740 330 L760 346 L780 318 L800 326 L812 310" fill="none" stroke="#EC6A23" stroke-width="2.5"/>
-    <rect id="scrFade" x="150" y="30" width="700" height="420" fill="#111114" opacity="0"/>
-  </g>
-  <path d="M120 472 L880 472 L1000 536 Q1004 548 990 548 L10 548 Q-4 548 0 536 Z" fill="url(#deck)"/>
-  <path d="M120 472 L880 472" stroke="#45454d" stroke-width="2"/>
-  <rect x="430" y="472" width="140" height="9" rx="4.5" fill="#101013"/>
-  <path d="M10 548 L990 548" stroke="#0a0a0c" stroke-width="3"/>
-</svg>`;
 
 /* ---------- coverage panes ---------- */
 $('#track').innerHTML=CAPS.map(c=>`<article class="cpane"><div><span class="ic">${ic(c.i)}</span><h3 style="margin-top:22px">${c.t}</h3><p>${c.d}</p></div>${c.fw?`<ul class="citems fw">${c.fw.map(f=>`<li>${f}</li>`).join('')}</ul>`:`<ul class="citems">${c.items.map(([n,i])=>`<li>${ic(i)}${n}</li>`).join('')}</ul>`}</article>`).join('');
