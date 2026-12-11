@@ -13,6 +13,9 @@ self-contained HTML file so the team can open it and compare.
 ## Rules for every sample
 - **Pass `_shared/QUALITY-CHECKLIST.md`** (AI tells, typography, buttons/nav,
   behaviour, content, performance/accessibility) before delivering any section.
+- **Motion:** apply `_shared/MOTION-PRINCIPLES.md` when building or revising any UI
+  interaction or animation (UI motion under 300ms, frequent actions ~150ms or none,
+  interruptible, reduced-motion fallback).
 - **No arrows on buttons** — text-only buttons, including carousel controls
   ("Previous" / "Next") and "Learn More" links.
 - **Fully responsive, no empty side space on wide screens.** Content runs edge to edge
