@@ -355,7 +355,8 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 .rc:hover .cover{transform:rotate(-4deg) translateY(-4px)}
 .cover em{font-style:normal;font-size:10px;font-weight:700;line-height:1.15}
 .labs{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;margin-top:16px}
-.labs>*{padding:28px;border-radius:var(--r);background:var(--card)}
+.labs>p,.stat{padding:28px;border-radius:var(--r);background:var(--card)}
+.stats{display:contents}
 .labs p{color:var(--text-2);font-size:16px}
 .stat b{display:block;font-size:clamp(2.5rem,4.2vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1}
 .stat b .u{display:block;font-size:.34em;font-weight:600;letter-spacing:-.01em;margin-top:8px}
@@ -393,6 +394,9 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 .f-col h4{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
 .f-col a{display:block;padding:6px 0;font-size:15px;line-height:1.35;color:var(--text-2);transition:color .12s}
 .f-col a:hover{color:var(--text)}
+.f-col summary{list-style:none;pointer-events:none}
+.f-col summary::-webkit-details-marker{display:none}
+.mtabs,.pts-more{display:none}
 .f-base{padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .f-legal{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14.5px;color:var(--text-3)}
 .f-legal a,.f-legal span{display:inline-flex;align-items:center;min-height:44px}
@@ -416,17 +420,40 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
   .top-row{justify-content:space-between}
   .hero-grid,.story-body,.mod,.acc,.res,.mssp{grid-template-columns:1fr}
   .hero-grid{padding-block:1rem}
-  .device{max-width:640px;justify-self:center}
-  .vendors{grid-template-columns:1fr 1fr}
+  /* hero on phones/tablets: the laptop becomes a faded backdrop behind the copy */
+  #hero .stage-in{overflow:clip}
+  .hero-grid{position:relative;min-height:min(78vh,640px);align-content:center}
+  .device{position:absolute;left:50%;top:58%;width:min(118%,640px);max-width:none;transform:translate(-50%,-50%)!important;opacity:.2;z-index:0;pointer-events:none}
+  .hero-copy{z-index:2}
   .vend{min-height:250px}
-  .vend .who.photo{height:170px;margin-top:64px}
-  .vend.k7 .who.photo{height:220px}
   .con-body{grid-template-columns:1fr}
   .con-side{display:none}
-  .vend.k7{grid-column:1/-1}
   .buck{display:none}
-  .track{flex-direction:column;height:auto}
-  .cpane{flex:none}
+  /* swipe rows: native scroll-snap, the next card peeks in so the gesture is obvious */
+  #track,.vendors,.stats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);gap:12px}
+  #track::-webkit-scrollbar,.vendors::-webkit-scrollbar,.stats::-webkit-scrollbar{display:none}
+  #track>*,.vendors>.vend,.stats>*{scroll-snap-align:start}
+  .track{height:auto;transform:none!important}
+  .cpane{flex:0 0 min(86%,420px)}
+  .vend{flex:0 0 min(72%,300px)}
+  .vend.k7{flex-basis:min(80%,340px)}
+  .vend .who.photo{height:190px;margin-top:64px}
+  .labs{grid-template-columns:1fr}
+  .stat{flex:0 0 min(68%,280px)}
+  /* modules: Core / Add-ons as tabs, the console shrinks to a bar that stays in reach */
+  .mtabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);margin-top:16px}
+  .mtabs button{flex:1;min-height:44px;border-radius:999px;font-weight:600;font-size:15px;color:var(--text-2);transition:background .15s,color .15s}
+  .mtabs button[aria-selected="true"]{background:var(--k7);color:#fff}
+  .grp2 h3{display:none}
+  .mod-left[data-tab="core"] #grpAdds,.mod-left[data-tab="adds"] #grpCore{display:none}
+  .console{position:sticky;bottom:12px;z-index:3;min-height:0;padding:10px 12px 12px;gap:8px}
+  .con-bar{padding:0 4px;border:0}
+  .con-bar .lockup,.con-tab,.con-body{display:none}
+  #modN{margin-left:0;font-size:13.5px}
+  .con-foot{padding:0;border:0}
+  /* operations: first four, the rest on request */
+  #pts:not(.all) .pt:nth-child(n+5){display:none}
+  .pts-more{display:inline-flex;justify-self:start;margin-top:4px}
   .orbit{display:grid;gap:10px}
   .core-obj{position:relative;left:auto;top:auto;transform:none!important;margin:8px auto 24px}
   .leaders{display:none}
@@ -461,7 +488,13 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
   .tag::before{display:none}
   .tag b{font-size:1.1rem}
   .tag span{font-size:13px}
-  .f-cols{grid-template-columns:1fr 1fr}
+  .f-cols{grid-template-columns:1fr;gap:0}
+  .f-col{border-bottom:1px solid var(--line)}
+  .f-col summary{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:52px}
+  .f-col summary h4{margin:0;font-size:13px;color:var(--text-2)}
+  .f-col summary::after{content:"+";font-size:20px;color:var(--k7);transition:transform .15s}
+  .f-col[open] summary::after{transform:rotate(45deg)}
+  .f-links{padding-bottom:14px}
   .f-head{align-items:flex-start}
   .tier.t1,.tier.t2{width:100%}
   .mssp{padding:28px 20px 20px}
@@ -569,10 +602,11 @@ html.lenis,html.lenis body{height:auto}
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="modTitle">Modular by <span class="o">Design</span></h2></div>
     <div class="stage-body mod">
-      <div class="mod-left wl">
+      <div class="mod-left wl" data-tab="core">
         <p class="lede">Switch on capabilities as required, managed from the same console.</p>
-        <div class="grp2"><h3>Core</h3><div class="toggles" id="core"></div></div>
-        <div class="grp2"><h3>Add-ons</h3><div class="toggles" id="adds"></div></div>
+        <div class="mtabs" role="tablist" aria-label="Module groups"><button type="button" role="tab" id="mtCore" aria-selected="true" aria-controls="grpCore">Core</button><button type="button" role="tab" id="mtAdds" aria-selected="false" aria-controls="grpAdds" tabindex="-1">Add-ons</button></div>
+        <div class="grp2" id="grpCore"><h3>Core</h3><div class="toggles" id="core"></div></div>
+        <div class="grp2" id="grpAdds"><h3>Add-ons</h3><div class="toggles" id="adds"></div></div>
       </div>
       <div class="console wl">
         <div class="con-bar"><p class="lockup"><svg class="mark" role="img" aria-label="K7"><use href="#k7mark"/></svg><span>Seventh Sense<sup>™</sup></span></p><span class="con-tab">Modules</span><span id="modN" aria-live="polite"></span></div>
@@ -609,6 +643,7 @@ html.lenis,html.lenis body{height:auto}
           </svg>
         </div>
         <div id="pts"></div>
+        <button type="button" class="btn btn-line btn-sm pts-more" id="ptsMore" aria-expanded="false" aria-controls="pts">Show all</button>
       </div>
     </div>
   </div></div>
@@ -672,9 +707,11 @@ html.lenis,html.lenis body{height:auto}
   </div>
   <div class="labs">
     <p>K7 Labs is one of the world’s leading antimalware research and threat intelligence centres, analysing hundreds of thousands of malware samples every day.</p>
+    <div class="stats">
     <div class="stat"><b><span data-count="30" data-suffix="+">30+</span><span class="u">Years</span></b><span>Multi-decade expertise</span></div>
     <div class="stat"><b>Millions<span class="u">of Devices</span></b><span>Extensive sources of telemetry</span></div>
     <div class="stat"><b><span data-count="32">32</span><span class="u">Countries</span></b><span>Geographically distributed threat intelligence</span></div>
+    </div>
   </div>
 </div>
   </div></div>
@@ -798,10 +835,23 @@ const ic=n=>`<i data-lucide="${n}"></i>`;
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   addEventListener('resize',()=>{if(isOpen)size();});
   show(G[0][1]);
+  /* modules tabs (phones and tablets) */
+  (()=>{const ml=document.querySelector('.mod-left'),tabs=[...document.querySelectorAll('.mtabs [role=tab]')];
+    const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});ml.dataset.tab=t.id==='mtCore'?'core':'adds';};
+    tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+1)%2];pick(n);n.focus();e.preventDefault();}});});})();
+  /* operations: show all */
+  (()=>{const b=$('#ptsMore'),l=$('#pts');b.addEventListener('click',()=>{const all=l.classList.toggle('all');b.setAttribute('aria-expanded',all);b.textContent=all?'Show fewer':'Show all';});})();
+  /* buck: caption follows the swipe */
+  (()=>{const v=$('#vendors'),cap=$('#passCap');let raf=0;v.addEventListener('scroll',()=>{if(innerWidth>=1024||raf)return;raf=requestAnimationFrame(()=>{raf=0;
+    const cs=[...v.querySelectorAll('.vend')],x=v.scrollLeft+v.clientWidth*.5;let i=0;cs.forEach((c,k)=>{if(c.offsetLeft<=x)i=k;});
+    const end=i>=4||v.scrollLeft+v.clientWidth>=v.scrollWidth-4;swapText(cap,end?'The buck stops here.':i>=1?'Passed on. Again.':'Who should fix it?');cap.style.color=end?'var(--k7)':'';});},{passive:true});})();
   /* footer columns */
   $('#fCols').innerHTML=G.map(([n])=>{const l=[];if(n.intro)l.push(n.intro.title);
     n.groups.forEach(g=>g.title?l.push(g.title):l.push(...g.items));
-    return `<div class="f-col"><h4>${n.label}</h4>${l.map(x=>`<a href="#">${x}</a>`).join('')}</div>`;}).join('');
+    return `<details class="f-col" open><summary tabindex="-1"><h4>${n.label}</h4></summary><div class="f-links">${l.map(x=>`<a href="#">${x}</a>`).join('')}</div></details>`;}).join('');
+  /* footer columns fold into an accordion on phones */
+  const fmq=matchMedia('(max-width:640px)'),fsync=()=>document.querySelectorAll('#fCols .f-col').forEach(d=>{d.open=!fmq.matches;d.querySelector('summary').tabIndex=fmq.matches?0:-1;});
+  fsync();fmq.addEventListener('change',fsync);
 })();
 const CAPS=[
   {t:'Comprehensive Infrastructure Protection',i:'shield-check',d:'Prevention, detection, and response across your IT ecosystem.',items:[['Endpoints','laptop'],['Servers','server'],['Operational Technology','factory'],['Network','network'],['Mobile Devices','smartphone'],['Cloud','cloud']]},
@@ -969,7 +1019,7 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
       if(!stat&&L.pts){const a=L.pts[k],c=L.pts[Math.min(k+1,4)],drop=(1-ease(cl(f*5)))*-40;
         const x=a[0]+(c[0]-a[0])*uu,y=a[1]+Math.sin(Math.PI*uu)*26+drop;
         tok.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${f>=4?1.12:1})`;tok.style.opacity=cl(f*6).toFixed(2);}
-      const end=f>=4;swapText(cap,end?'The buck stops here.':f>=1?'Passed on. Again.':'Who should fix it?');cap.style.color=end?'var(--k7)':'';
+      const end=f>=4;if(!(stat&&innerWidth<1024)){swapText(cap,end?'The buck stops here.':f>=1?'Passed on. Again.':'Who should fix it?');cap.style.color=end?'var(--k7)':'';}
       tok.classList.toggle('home',end);
       if(!stat){const o=ease(seg(q,0,.1)).toFixed(3);s.el.querySelector('.vendors').style.opacity=o;cap.style.opacity=o;}return;}
     if(s.id==='coverage'){if(stat)return;const tr=$('#track'),qr=seg(seg(s.rr??raw,e0,1),.22,1);
