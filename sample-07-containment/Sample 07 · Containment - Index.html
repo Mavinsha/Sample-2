@@ -57,7 +57,8 @@ p{max-width:65ch}
 .btn-k7:hover .ba,.btn-k7:focus-visible .ba{transform:translateX(calc(100% + 6px))}
 .btn-k7:hover .ba svg,.btn-k7:focus-visible .ba svg{transform:none;opacity:1}
 .btn-k7:hover .ba{background:var(--k7-2)}
-@media (hover:none){.btn-k7 .ba{transform:translateX(calc(100% + 6px))}.btn-k7 .ba svg{transform:none;opacity:1}}
+/* touch and small screens: plain pill, no parting arrow */
+@media (max-width:1023px),(hover:none){.btn-k7{margin-right:0}.btn-k7 .ba{display:none}}
 .btn-k7:active{transform:scale(.97)}
 .btn-line{border:1.5px solid var(--line-2);color:var(--text)}
 .btn-line:hover,.btn-line:focus-visible,.btn-line:active{background:var(--k7);border-color:var(--k7);color:#fff}
@@ -319,6 +320,7 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 .irow .go{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--bg);font-weight:600;font-size:15px;transition:background .25s,color .25s}
 .irow:hover b,.irow:focus-visible b{color:var(--text);transform:translateX(14px)}
 .irow:hover .go,.irow:focus-visible .go{background:var(--k7);color:#fff}
+@media (hover:none){.irow b{color:var(--text)}}
 
 /* ---------- accountability: converge ---------- */
 .acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center}
@@ -410,7 +412,7 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
   .dr-bar{justify-content:space-between}
   .dr-acc{display:block}
   .grp ul.two{columns:1}
-  .dr-acc .btn{width:calc(100% - var(--arw));margin-top:20px}
+  .dr-acc .btn{width:100%;margin-top:20px}
   .top-row{justify-content:space-between}
   .hero-grid,.story-body,.mod,.acc,.res,.mssp{grid-template-columns:1fr}
   .hero-grid{padding-block:1rem}
@@ -431,6 +433,7 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
   .pt{position:static;max-width:none;text-align:left!important;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-s);background:var(--card)}
   .pt small{margin:0!important;flex-shrink:0}
   .irow{min-height:84px}
+  #operations:not(.on) .stage-in{padding-bottom:12px}
   .vault{width:min(100%,420px);margin-top:12px}
   .strata{height:360px}
 }
@@ -446,11 +449,15 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
   .say{font-size:13.5px;top:50px}
   .labs{grid-template-columns:1fr}
   .rc{flex-direction:column;align-items:flex-start}
-  .irow b{font-size:2rem}
+  .irow{gap:12px}
+  .irow b{font-size:clamp(1.45rem,7vw,2rem);min-width:0}
+  .irow .go{flex-shrink:0;padding:0 16px;font-size:14px}
+  .plate{left:29%;width:44%;margin-left:-22%}
+  .hero h1{font-size:clamp(1.9rem,10.2vw,2.5rem)}
+  .hero-actions{width:100%}
   .chip{font-size:13px;padding:6px 12px 6px 6px}
   .chip .ic{width:28px;height:28px}
-  .plate{left:34%}
-  .tag{left:56%}
+  .tag{left:60%;right:0}
   .tag::before{display:none}
   .tag b{font-size:1.1rem}
   .tag span{font-size:13px}
