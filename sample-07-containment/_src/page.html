@@ -1005,7 +1005,7 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
       s.t=s.id==='hero'?raw:Math.max(s.t,raw);
       s.rr=s.fin?1:force||s.rr==null||SMOOTH?raw:s.rr+(raw-s.rr)*.14;
       s.c=force?s.t:s.c+(s.t-s.c)*LERP;if(Math.abs(s.t-s.c)<.0004)s.c=s.t;
-      if(force||Math.abs(s.c-(s.last??-1))>1e-4||(s.id==='coverage'&&Math.abs(s.rr-raw)>1e-4)){apply(s,s.c,false);s.last=s.c;}
+      if(force||Math.abs(s.c-(s.last??-1))>1e-4||(s.id==='coverage'&&Math.abs(s.rr-(s.lr??-1))>1e-4)){apply(s,s.c,false);s.last=s.c;s.lr=s.rr;}
       if(s.id!=='hero'&&s.id!=='coverage'&&!s.fin&&s.c>=1&&s.el.getBoundingClientRect().bottom/z<=innerHeight/z+1)collapse(s);});
     const vh=innerHeight/z,r=$('#reveal').getBoundingClientRect();rv.t=Math.max(rv.t,cl((vh*.85-r.top/z)/(r.height/z+vh*.25)));rv.c=force?rv.t:rv.c+(rv.t-rv.c)*.12;
     const n=Math.round(rv.c*words.length);if(force||n!==rv.n){rv.n=n;words.forEach((w,i)=>w.classList.toggle('on',i<n));}
