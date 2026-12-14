@@ -166,7 +166,7 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 .pin.on .stage{position:sticky;top:var(--top);height:var(--vh);overflow:hidden}
 .morph{position:absolute;inset:0;z-index:-1;background:var(--bg-2)}
 .pin.on .morph{will-change:clip-path}
-.pin.on.fin .stage{position:relative}
+.pin.on.fin .stage{position:relative;top:0}
 .stage-in{position:relative;z-index:0;height:100%;display:flex;flex-direction:column;padding:clamp(1.75rem,5vh,3.5rem) var(--gut)}
 .pin:not(.on) .stage-in{padding-block:clamp(4rem,9vw,7rem)}
 .ttl{transform-origin:0 50%;will-change:transform,opacity;margin-bottom:clamp(1.5rem,4vh,2.75rem);position:relative;z-index:2}
@@ -340,7 +340,7 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 /* ---------- research ---------- */
 .res-body{display:flex;flex-direction:column;justify-content:center}
 
-#mssp{margin-top:clamp(3rem,6vw,5rem)}
+#mssp{margin-block:clamp(4.5rem,8vw,8.5rem)}
 .res-head{margin-bottom:clamp(2rem,4vw,3.5rem)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .rc{display:flex;align-items:center;gap:24px;padding:28px;border-radius:var(--r);background:var(--card)}
@@ -379,7 +379,7 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 .tier.t3 .mark{width:28px;height:20px}
 
 /* ---------- footer ---------- */
-.site-footer{margin-top:clamp(3rem,6vw,5rem);background:var(--bg-2);border-radius:calc(var(--r) * 1.5) calc(var(--r) * 1.5) 0 0;padding:clamp(48px,6vw,88px) var(--gut) 24px}
+.site-footer{margin-top:0;background:var(--bg-2);border-radius:calc(var(--r) * 1.5) calc(var(--r) * 1.5) 0 0;padding:clamp(48px,6vw,88px) var(--gut) 24px}
 .f-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(36px,4vw,56px);border-bottom:1px solid var(--line)}
 /* logo with the tagline set to the logo's full width, as in the brand lockup */
 .f-brand{display:inline-flex;flex-direction:column;width:clamp(200px,17vw,280px)}
@@ -887,8 +887,9 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
   const words=[...document.querySelectorAll('#reveal .w')];
   const rv={c:0,t:0},st={c:0,t:0},ms={c:0,t:0};
   /* smooth, eased page scrolling in both directions (desktop, motion allowed) */
-  let lenis=null;const LERP=(!reduce&&window.Lenis&&matchMedia('(pointer:fine)').matches)?.22:.12;
-  if(LERP>.12){lenis=new Lenis({lerp:.09,wheelMultiplier:.9,anchors:{offset:-72}});window.K7Lenis=lenis;(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);}
+  /* with Lenis the page scroll is already eased, so effects follow it directly (no second, lagging smoothing) */
+  let lenis=null;const SMOOTH=!reduce&&window.Lenis&&matchMedia('(pointer:fine)').matches,LERP=SMOOTH?1:.14;
+  if(SMOOTH){lenis=new Lenis({lerp:.09,wheelMultiplier:.9,anchors:{offset:-72}});window.K7Lenis=lenis;(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);}
   /* MSSP: band cuts in on the 7 angle, then the platform tier rises first and the others build on it */
   let ML=null;
   function mlayout(){ML={band:$('#msspBand'),copy:$('#msspBand .mssp-copy'),tiers:[...document.querySelectorAll('.tier')].reverse()};}
@@ -903,7 +904,7 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
     if(s.ttl){const h2=s.ttl.querySelector('.h2'),sw=s.stage.clientWidth,sh=s.stage.clientHeight;
       const r=document.createRange();r.selectNodeContents(h2);const hw=Math.min(h2.offsetWidth,r.getBoundingClientRect().width/Z());
       const S0=Math.max(1,Math.min(1.25,(sw*.72)/hw));
-      L.S=S0;L.tx=(sw-hw*S0)/2-s.ttl.offsetLeft;L.ty=sh/2-(s.ttl.offsetTop+s.ttl.offsetHeight/2);}
+      L.S=S0;L.tx=(sw-hw*S0)/2-s.ttl.offsetLeft;L.N=s.ttl.offsetTop+s.ttl.offsetHeight/2;L.ty=Math.max(1,sh*.38-L.N);}
     if(s.id==='hero'){const d=$('#device'),sw=s.stage.clientWidth,sh=s.stage.clientHeight,dw=d.offsetWidth,dh=d.offsetHeight,[x,y]=offIn(d,s.stage);
       L.items=[...s.el.querySelectorAll('.hero-copy .lockup,.hero h1 .ln,.hero-actions')].map(el=>{const[ex]=offIn(el,s.stage);return[el,sw/2-(ex+el.offsetWidth/2)];});L.ddx=sw-x+40;}
     if(s.id==='platform'){const v=[...s.el.querySelectorAll('.vend')];L.pts=v.map(e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight]);L.h=v[0].offsetHeight;L.v=v;}
@@ -934,10 +935,16 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
   const slash=(el,e,W,H)=>{if(e>=.999){el.style.clipPath='none';return;}const sl=H*.46,w=e*(W/2+sl/2+4),cx=W/2;
     el.style.clipPath=`polygon(${(cx-w+sl/2).toFixed(1)}px 0px,${(cx+w+sl/2).toFixed(1)}px 0px,${(cx+w-sl/2).toFixed(1)}px ${H}px,${(cx-w-sl/2).toFixed(1)}px ${H}px)`;};
   function morph(s,m){slash(s.el.querySelector('.morph'),ease(m),s.lay.SW,s.lay.SH);}
-  function title(s,raw,p){if(!s.ttl)return;const e0=1/(1+s.len),L=s.lay,k=seg(raw,0,e0),a=ease(seg(raw,e0*.35,e0*.55)),e=ease(seg(p,0,.26)),sc=L.S-(L.S-1)*e;
-    /* the title rides in at the centre of its own panel (the band has finished by the time it is on screen) */
-    const ty=L.ty*(1-e);
-    s.ttl.style.opacity=a.toFixed(3);s.ttl.style.transform=`translate(${(L.tx*(1-e)).toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;}
+  /* Heading path. While its panel scrolls in, the heading rides centred in the panel (38% down) at its
+     larger size, moving exactly with the page. From a little before the panel locks until a quarter of
+     the way through, it eases to its resting place: a Hermite curve that starts at the page's own speed
+     and settles at zero, so the heading never jumps ahead of the scroll or stops dead when the panel locks. */
+  function title(s,raw){if(!s.ttl)return;const L=s.lay,e0=1/(1+s.len),R=vhp*(1+s.len),ra=e0*.7,rb=e0+(1-e0)*.25;
+    const St=r=>r<e0?vhp-r*R:0;let e;
+    if(raw<=ra)e=0;else if(raw>=rb)e=1;else{const D=rb-ra,t=(raw-ra)/D,t2=t*t,t3=t2*t,Ya=St(ra)+L.N+L.ty,Yb=L.N;
+      const Y=(2*t3-3*t2+1)*Ya+(t3-2*t2+t)*(-R*D)+(-2*t3+3*t2)*Yb;e=cl(1-(Y-St(raw)-L.N)/L.ty);}
+    const a=ease(seg(raw,e0*.42,e0*.62)),sc=L.S-(L.S-1)*e;
+    s.ttl.style.opacity=a.toFixed(3);s.ttl.style.transform=`translate(${(L.tx*(1-e)).toFixed(1)}px,${(L.ty*(1-e)).toFixed(1)}px) scale(${sc.toFixed(3)})`;}
   function spread(els,q){els.forEach((el,i)=>{const d=ease(seg(q,i*.15,.55+i*.15));el.style.opacity=d.toFixed(3);el.style.transform=`translateY(${((1-d)*70).toFixed(1)}px) scale(${(.94+.06*d).toFixed(3)})`;});}
   /* raw runs 0..1 from the section's top entering the viewport to the end of its pin;
      the first part (entry) morphs the panel and brings the title in, p is the pinned part */
@@ -946,11 +953,11 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
     if(s.id==='hero'){if(stat)return;const e=ease(seg(p,0,.75)),d=ease(seg(p,0,.6));
       L.items.forEach(([el,dx])=>el.style.transform=`translateX(${(dx*e).toFixed(1)}px)`);
       $('#device').style.transform=`translateX(${(L.ddx*d).toFixed(1)}px)`;$('#device').style.opacity=(1-d).toFixed(3);return;}
-    if(!stat){morph(s,seg(raw,0,e0*.4));title(s,raw,p);}
+    if(!stat){morph(s,seg(raw,0,e0*.4));title(s,raw);}
     const q=stat?1:seg(p,.22,1);
     if(s.id==='platform'){const tok=$('#buckTok'),v=L.v||[...s.el.querySelectorAll('.vend')],cap=$('#passCap');
       /* the incident lands under each card and that card answers at the moment it lands; then it is passed on */
-      const f=stat?4:Math.min(4,q*4.7),k=Math.min(4,Math.floor(f)),fr=f-k,mv=k<4&&fr>.55,uu=mv?ease((fr-.55)/.45):0;
+      const f=stat?4:Math.min(4,q*4.5),k=Math.min(4,Math.floor(f)),fr=f-k,mv=k<4&&fr>.2,uu=mv?ease((fr-.2)/.8):0;
       v.forEach((el,j)=>el.classList.toggle('done',stat||f>=j+(j?0:.12)));
       if(!stat&&L.pts){const a=L.pts[k],c=L.pts[Math.min(k+1,4)],drop=(1-ease(cl(f*5)))*-40;
         const x=a[0]+(c[0]-a[0])*uu,y=a[1]+Math.sin(Math.PI*uu)*26+drop;
@@ -987,15 +994,16 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
      the page shortens above the reader (scroll is compensated, nothing moves on screen),
      so scrolling back up passes through it at normal speed in its finished state */
   const shiftLenis=d=>{if(!lenis)return;lenis.targetScroll-=d;lenis.animatedScroll-=d;const a=lenis.animate;if(a){a.value-=d;a.from-=d;a.to-=d;}};
-  function collapse(s){const h0=s.el.getBoundingClientRect().height,sy0=window.scrollY;
+  /* the correction is measured on the panel itself, so whatever is on screen stays exactly where it was */
+  function collapse(s){const y0=s.stage.getBoundingClientRect().top,sy0=window.scrollY;
     s.fin=true;s.el.classList.add('fin');s.el.style.height='';
-    const d=h0-s.el.getBoundingClientRect().height;if(d<=0)return;
+    const d=y0-s.stage.getBoundingClientRect().top;if(Math.abs(d)<.5)return;
     shiftLenis(d);if(lenis)lenis._preventNextNativeScrollEvent=true;window.scrollTo(0,sy0-d);if(lenis)lenis.resize();}
   function tick(force){
     if(!desk||menuOpen())return;const z=Z(),T=TOP(),idle=!lenis||!lenis.isScrolling;
     S.forEach(s=>{const top=s.el.getBoundingClientRect().top/z,raw=cl((T+vhp-top)/(vhp*(1+s.len)));
       s.t=s.id==='hero'?raw:Math.max(s.t,raw);
-      s.rr=s.fin?1:force||s.rr==null?raw:s.rr+(raw-s.rr)*.12;
+      s.rr=s.fin?1:force||s.rr==null||SMOOTH?raw:s.rr+(raw-s.rr)*.14;
       s.c=force?s.t:s.c+(s.t-s.c)*LERP;if(Math.abs(s.t-s.c)<.0004)s.c=s.t;
       if(force||Math.abs(s.c-(s.last??-1))>1e-4||(s.id==='coverage'&&Math.abs(s.rr-raw)>1e-4)){apply(s,s.c,false);s.last=s.c;}
       if(s.id!=='hero'&&s.id!=='coverage'&&!s.fin&&s.c>=1&&s.el.getBoundingClientRect().bottom/z<=innerHeight/z+1)collapse(s);});
