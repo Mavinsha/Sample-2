@@ -65,9 +65,12 @@ self-contained HTML file so the team can open it and compare.
   layered push-down drawer at the user's request (exception to the mega-menu rule):
   colour layers drop in, the page pushes down to reveal the links (pane per top-level
   item on desktop, accordion on mobile). No Menu button on desktop (header items open
-  the drawer; mobile keeps an icon trigger); an X closes it; the header hides its menu
-  items while the drawer is open. Primary buttons use an arrow-reveal hover (user-requested
-  exception to the no-arrows rule, Sample 07 primary buttons only).
+  the drawer; mobile keeps an icon trigger). The drawer's own bar repeats the header
+  layout (logo, tabs, Support icon, Request Trial, X) so items stay in place; the pushed
+  header hides its contents. Support is a headset icon next to Request Trial, not a text
+  item. Primary buttons: an arrow disc parts from the end of the pill on hover
+  (user-requested exception to the no-arrows rule, Sample 07 primary buttons only).
+  Outline buttons fill orange on hover/press. Footer tagline spans the logo's width.
   Keep motion quick and low friction: no effect may delay a click or navigation.
 
 ## Build notes
