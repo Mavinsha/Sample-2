@@ -360,20 +360,20 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 .stat>span{display:block;color:var(--text-2);font-size:15px;margin-top:10px;line-height:1.4}
 
 /* ---------- mssp: band wipes in, one MSSP connects many customers ---------- */
-.mssp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(2rem,5vw,4.5rem);border-radius:calc(var(--r) * 1.5);background:var(--k7);color:#fff;overflow:hidden}
-.mssp-copy p{color:#fff;font-size:clamp(1.05rem,1.4vw,1.25rem);margin-top:20px}
-.mssp-copy .btn{margin-top:28px}
-.tiers{display:flex;flex-direction:column;align-items:center;gap:10px}
-.tier{width:100%;display:flex;align-items:center;gap:16px;padding:clamp(16px,1.6vw,24px) clamp(18px,2vw,28px);border-radius:var(--r);will-change:transform,opacity}
+.mssp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center;padding:clamp(2rem,4.5vw,5rem);border-radius:calc(var(--r) * 1.5);background:var(--k7);color:#fff;overflow:hidden}
+.mssp-copy p{color:#fff;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.55;margin-top:clamp(16px,1.6vw,24px);max-width:36ch}
+.mssp-copy .btn{margin-top:clamp(24px,2.4vw,36px)}
+.tiers{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,.8vw,12px)}
+.tier{width:100%;display:flex;align-items:center;gap:clamp(14px,1.3vw,20px);padding:clamp(16px,1.7vw,26px) clamp(18px,2vw,30px);border-radius:var(--r);will-change:transform,opacity}
 .tier b{display:block;font-size:clamp(1.1rem,1.5vw,1.45rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .tier span{display:block;font-size:15px;margin-top:4px}
-.tier.t1{width:72%;background:#fff;color:#141416}
+.tier.t1{width:84%;background:#fff;color:#141416}
 .tier.t1 span{color:#5A564F}
-.tier.t2{width:86%;background:#fff;color:#141416}
+.tier.t2{width:92%;background:#fff;color:#141416}
 .tier.t2 span{color:#5A564F}
 .tier.t3{background:#0B0B0D;color:#fff}
 .tier.t3 span{color:#A9A6A0}
-.tier .ti{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#F1EEE9;color:#141416}
+.tier .ti{display:grid;place-items:center;flex-shrink:0;width:clamp(40px,3.4vw,52px);height:clamp(40px,3.4vw,52px);border-radius:12px;background:#F1EEE9;color:#141416}
 .tier .ti svg{width:20px;height:20px}
 .tier.t3 .ti{background:#1E1E23}
 .tier.t3 .mark{width:28px;height:20px}
@@ -456,6 +456,8 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
   .tag span{font-size:13px}
   .f-cols{grid-template-columns:1fr 1fr}
   .f-head{align-items:flex-start}
+  .tier.t1,.tier.t2{width:100%}
+  .mssp{padding:28px 20px 20px}
   .f-base{flex-direction:column;align-items:flex-start}
 }
 @media (min-width:1024px) and (max-height:860px){
@@ -932,9 +934,9 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
   const slash=(el,e,W,H)=>{if(e>=.999){el.style.clipPath='none';return;}const sl=H*.46,w=e*(W/2+sl/2+4),cx=W/2;
     el.style.clipPath=`polygon(${(cx-w+sl/2).toFixed(1)}px 0px,${(cx+w+sl/2).toFixed(1)}px 0px,${(cx+w-sl/2).toFixed(1)}px ${H}px,${(cx-w-sl/2).toFixed(1)}px ${H}px)`;};
   function morph(s,m){slash(s.el.querySelector('.morph'),ease(m),s.lay.SW,s.lay.SH);}
-  function title(s,raw,p){if(!s.ttl)return;const e0=1/(1+s.len),L=s.lay,k=seg(raw,0,e0),a=ease(seg(raw,e0*.08,e0*.45)),e=ease(seg(p,0,.26)),sc=L.S-(L.S-1)*e;
-    /* while the panel is still entering, keep the title in the part of it that is on screen, so no empty band shows */
-    const ty=L.ty*(1-e)-(1-k)*L.SH*.42;
+  function title(s,raw,p){if(!s.ttl)return;const e0=1/(1+s.len),L=s.lay,k=seg(raw,0,e0),a=ease(seg(raw,e0*.35,e0*.55)),e=ease(seg(p,0,.26)),sc=L.S-(L.S-1)*e;
+    /* the title rides in at the centre of its own panel (the band has finished by the time it is on screen) */
+    const ty=L.ty*(1-e);
     s.ttl.style.opacity=a.toFixed(3);s.ttl.style.transform=`translate(${(L.tx*(1-e)).toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;}
   function spread(els,q){els.forEach((el,i)=>{const d=ease(seg(q,i*.15,.55+i*.15));el.style.opacity=d.toFixed(3);el.style.transform=`translateY(${((1-d)*70).toFixed(1)}px) scale(${(.94+.06*d).toFixed(3)})`;});}
   /* raw runs 0..1 from the section's top entering the viewport to the end of its pin;
@@ -944,7 +946,7 @@ $('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span cla
     if(s.id==='hero'){if(stat)return;const e=ease(seg(p,0,.75)),d=ease(seg(p,0,.6));
       L.items.forEach(([el,dx])=>el.style.transform=`translateX(${(dx*e).toFixed(1)}px)`);
       $('#device').style.transform=`translateX(${(L.ddx*d).toFixed(1)}px)`;$('#device').style.opacity=(1-d).toFixed(3);return;}
-    if(!stat){morph(s,seg(raw,0,e0*.85));title(s,raw,p);}
+    if(!stat){morph(s,seg(raw,0,e0*.4));title(s,raw,p);}
     const q=stat?1:seg(p,.22,1);
     if(s.id==='platform'){const tok=$('#buckTok'),v=L.v||[...s.el.querySelectorAll('.vend')],cap=$('#passCap');
       /* the incident lands under each card and that card answers at the moment it lands; then it is passed on */
