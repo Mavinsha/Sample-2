@@ -72,6 +72,10 @@ self-contained HTML file so the team can open it and compare.
   (user-requested exception to the no-arrows rule, Sample 07 primary buttons only).
   Outline buttons fill orange on hover/press. Footer tagline spans the logo's width.
   Keep motion quick and low friction: no effect may delay a click or navigation.
+  Mobile/tablet (<1024px): primary buttons are plain pills (no arrow disc); the hero laptop is a
+  faded backdrop at 20% opacity behind the copy; capabilities, buck vendors and research stats are
+  swipe rows; modules use Core/Add-ons tabs with a pinned trial bar; operations shows four items
+  plus "Show all"; footer columns fold into an accordion on phones.
 
 ## Build notes
 - The environment's network blocks cdn.jsdelivr.net and unpkg.com but allows npm.
