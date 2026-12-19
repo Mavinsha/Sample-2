@@ -82,6 +82,8 @@ p{max-width:65ch}
 .top-cta{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .menu-btn{display:none;place-items:center;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line-2)}
 .menu-btn svg{width:20px;height:20px}
+/* desktop: the menu button keeps its slot (invisible) so the header lines up exactly with the drawer bar, whose X sits there */
+@media (min-width:1024px){.top-row .menu-btn{display:grid;visibility:hidden}}
 
 /* ---------- drawer: colour layers drop in, the page pushes down to reveal the links ---------- */
 #site{position:relative;z-index:1;background:var(--bg);transition:transform .22s cubic-bezier(.4,0,.2,1)}
@@ -400,6 +402,16 @@ a.tile:hover .t-i{background:var(--k7);color:#fff}
 
 /* ---------- small screens: no pinning, sections stack ---------- */
 @media (max-width:1180px){.labs{grid-template-columns:1fr 1fr}}
+/* small laptops: header and drawer bar tighten so the seven items keep clear of the logo and actions;
+   the modules console drops its side menu to give the module cards room */
+@media (min-width:1024px) and (max-width:1279px){
+  .top-row{gap:16px}
+  .logo{height:32px}
+  .nav-link{padding:0 8px;font-size:14px}
+  .nav-link::after{left:8px;right:8px}
+  .con-body{grid-template-columns:minmax(0,1fr)}
+  .con-side{display:none}
+}
 @media (max-width:1023px){
   .primary{display:none}
   .menu-btn{display:grid}
@@ -1045,7 +1057,7 @@ fill($('#ilist'),()=>INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span clas
     if(s.id==='accountability'){const chips=[...s.el.querySelectorAll('.chip')],cp=s.el.querySelector('.acc-copy'),W=L.W||400,R=L.R||170;
       if(!stat){const d=ease(seg(q,0,.35));cp.style.opacity=d.toFixed(3);cp.style.transform=`translateY(${((1-d)*40).toFixed(1)}px)`;}
       chips.forEach((c,i)=>{const a=(+c.dataset.a)*Math.PI/180,d=stat?1:ease(seg(q,.1+i*.1,.6+i*.1)),far=W*1.1,r=far+(R-far)*d;
-        let x=Math.cos(a)*r-c.offsetWidth/2,y=Math.sin(a)*r-c.offsetHeight/2;if(d>.98)x=Math.max(-W/2,Math.min(W/2-c.offsetWidth,x));c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;c.style.opacity=stat?'':d.toFixed(3);});
+        let x=Math.cos(a)*r-c.offsetWidth/2,y=Math.sin(a)*r-c.offsetHeight/2;x=Math.max(-W/2,Math.min(W/2-c.offsetWidth,x));c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;c.style.opacity=stat?'':d.toFixed(3);});
       const hub=s.el.querySelector('.hub'),hv=stat?1:ease(seg(q,0,.3));hub.style.transform=`translate(-50%,-50%) scale(${(.7+.3*hv).toFixed(3)})`;hub.style.opacity=stat?'':hv.toFixed(3);
       s.el.querySelectorAll('.ring').forEach(r=>r.style.opacity=stat?'':hv.toFixed(3));return;}
   }
