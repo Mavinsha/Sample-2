@@ -21,4 +21,15 @@ if(fs.existsSync(imgDir))for(const f of fs.readdirSync(imgDir)){const stem=f.rep
   const mime={webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'}[ext];
   page=page.split(`__IMG_${stem}__`).join(`data:${mime};base64,`+fs.readFileSync(path.join(imgDir,f)).toString('base64'));}
 const out=path.join(here,'..','Sample 07 · Containment - Index.html');
-fs.writeFileSync(out,page);console.log('icons',names.size,'bytes',page.length);
+fs.writeFileSync(out,page);
+// Prerender: run the page once in Chromium, collect each content block that fill() generates,
+// and write it into the HTML so the delivered file carries its full copy without JavaScript.
+const {createRequire}=await import('node:module');
+const {chromium}=createRequire(import.meta.url)('playwright');
+const br=await chromium.launch(),tab=await br.newPage({viewport:{width:1440,height:900}});
+await tab.addInitScript(()=>{window.__PRERENDER=true;});
+await tab.goto('file://'+out);await tab.waitForFunction(()=>window.__SSR&&Object.keys(window.__SSR).length>=8);
+const ssr=await tab.evaluate(()=>window.__SSR);await br.close();
+for(const [id,html] of Object.entries(ssr)){const re=new RegExp(`(id="${id}"[^>]*>)(</[a-z]+>)`);
+  if(!re.test(page))throw new Error('no empty slot for #'+id);page=page.replace(re,(m,a,b)=>a+html+b);}
+fs.writeFileSync(out,page);console.log('icons',names.size,'prerendered',Object.keys(ssr).join(','),'bytes',page.length);

@@ -776,6 +776,9 @@ const NAV=[
   {label:'Support'}
 ];
 const $=(s,r=document)=>r.querySelector(s);
+/* Content blocks are written into the HTML at build time (so search engines and no-JS readers get them).
+   fill() only generates a block when it is missing, and records it during the build's prerender pass. */
+const fill=(el,f)=>{if(!el.firstElementChild)el.innerHTML=f();if(window.__PRERENDER)(window.__SSR=window.__SSR||{})[el.id]=el.innerHTML;};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ic=n=>`<i data-lucide="${n}"></i>`;
 
@@ -800,12 +803,12 @@ const ic=n=>`<i data-lucide="${n}"></i>`;
   const G=NAV.map((n,i)=>[n,i]).filter(([n])=>n.groups);
   const LOGO=$('.topbar .brand').outerHTML;
   /* header: each item opens the drawer on its own pane; Support lives as an icon next to Request Trial */
-  list.innerHTML=G.map(([n,i])=>`<li class="nav-item"><button class="nav-link" type="button" data-i="${i}" aria-expanded="false" aria-controls="drawer">${n.label}</button></li>`).join('');
-  inn.innerHTML=`<div class="dr-bar">${LOGO}<div class="dr-tabs" role="tablist" aria-label="Menu">${G.map(([n,i])=>`<button class="nav-link" type="button" role="tab" id="dt${i}" data-i="${i}" aria-selected="false" aria-controls="dp${i}">${n.label}</button>`).join('')}</div>
+  fill(list,()=>G.map(([n,i])=>`<li class="nav-item"><button class="nav-link" type="button" data-i="${i}" aria-expanded="false" aria-controls="drawer">${n.label}</button></li>`).join(''));
+  fill(inn,()=>`<div class="dr-bar">${LOGO}<div class="dr-tabs" role="tablist" aria-label="Menu">${G.map(([n,i])=>`<button class="nav-link" type="button" role="tab" id="dt${i}" data-i="${i}" aria-selected="false" aria-controls="dp${i}">${n.label}</button>`).join('')}</div>
     <div class="top-cta"><a class="icon-btn" href="#" aria-label="Support" data-tip="Support"><i data-lucide="headset"></i></a><a class="btn btn-line btn-sm" href="#modules">Request Trial</a><button class="icon-btn" id="drX" type="button" aria-label="Close menu"><i data-lucide="x"></i></button></div></div>
     <div class="dr-body">${G.map(([n,i])=>`<div class="dr-pane" role="tabpanel" id="dp${i}" aria-labelledby="dt${i}">${paneHTML(n)}</div>`).join('')}
     <div class="dr-acc">${G.map(([n])=>{const intro=n.intro?`<div class="grp"><a class="grp-link" href="#">${n.intro.title}</a></div>`:'';
-      return `<details class="mm-item"><summary>${n.label}</summary><div class="mm-body">${intro}${n.groups.map(groupHTML).join('')}</div></details>`;}).join('')}<a class="btn btn-k7" href="#modules"><span class="bt">Request Trial</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span></a></div></div>`;
+      return `<details class="mm-item"><summary>${n.label}</summary><div class="mm-body">${intro}${n.groups.map(groupHTML).join('')}</div></details>`;}).join('')}<a class="btn btn-k7" href="#modules"><span class="bt">Request Trial</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span></a></div></div>`);
   const tabs=[...inn.querySelectorAll('.dr-tabs .nav-link')],panes=[...inn.querySelectorAll('.dr-pane')];
   let cur=-1,isOpen=false,last=null;
   const show=i=>{cur=i;tabs.forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
@@ -846,9 +849,9 @@ const ic=n=>`<i data-lucide="${n}"></i>`;
     const cs=[...v.querySelectorAll('.vend')],x=v.scrollLeft+v.clientWidth*.5;let i=0;cs.forEach((c,k)=>{if(c.offsetLeft<=x)i=k;});
     const end=i>=4||v.scrollLeft+v.clientWidth>=v.scrollWidth-4;swapText(cap,end?'The buck stops here.':i>=1?'Passed on. Again.':'Who should fix it?');cap.style.color=end?'var(--k7)':'';});},{passive:true});})();
   /* footer columns */
-  $('#fCols').innerHTML=G.map(([n])=>{const l=[];if(n.intro)l.push(n.intro.title);
+  fill($('#fCols'),()=>G.map(([n])=>{const l=[];if(n.intro)l.push(n.intro.title);
     n.groups.forEach(g=>g.title?l.push(g.title):l.push(...g.items));
-    return `<details class="f-col" open><summary tabindex="-1"><h4>${n.label}</h4></summary><div class="f-links">${l.map(x=>`<a href="#">${x}</a>`).join('')}</div></details>`;}).join('');
+    return `<details class="f-col" open><summary tabindex="-1"><h4>${n.label}</h4></summary><div class="f-links">${l.map(x=>`<a href="#">${x}</a>`).join('')}</div></details>`;}).join(''));
   /* footer columns fold into an accordion on phones */
   const fmq=matchMedia('(max-width:640px)'),fsync=()=>document.querySelectorAll('#fCols .f-col').forEach(d=>{d.open=!fmq.matches;d.querySelector('summary').tabIndex=fmq.matches?0:-1;});
   fsync();fmq.addEventListener('change',fsync);
@@ -873,7 +876,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const seg=(p,a,b)=>cl((p-a)/(b-a));
 
 /* ---------- coverage panes ---------- */
-$('#track').innerHTML=CAPS.map(c=>`<article class="cpane"><div><span class="ic">${ic(c.i)}</span><h3 style="margin-top:22px">${c.t}</h3><p>${c.d}</p></div>${c.fw?`<ul class="citems fw">${c.fw.map(f=>`<li>${f}</li>`).join('')}</ul>`:`<ul class="citems">${c.items.map(([n,i])=>`<li>${ic(i)}${n}</li>`).join('')}</ul>`}</article>`).join('');
+fill($('#track'),()=>CAPS.map(c=>`<article class="cpane"><div><span class="ic">${ic(c.i)}</span><h3 style="margin-top:22px">${c.t}</h3><p>${c.d}</p></div>${c.fw?`<ul class="citems fw">${c.fw.map(f=>`<li>${f}</li>`).join('')}</ul>`:`<ul class="citems">${c.items.map(([n,i])=>`<li>${ic(i)}${n}</li>`).join('')}</ul>`}</article>`).join(''));
 
 /* ---------- people for the buck sequence (flat, faceless illustrations) ---------- */
 (function(){
@@ -899,7 +902,7 @@ $('#track').innerHTML=CAPS.map(c=>`<article class="cpane"><div><span class="ic">
   const MI={'EPP':'shield','EDR':'scan-eye','XDR':'layers','MDR':'headset','Access Management':'key-round','Agentic SOC':'bot','Compliance Packs':'badge-check','Data Security Essentials':'lock','Data Security Advanced':'file-lock','Device Management':'monitor-smartphone','Extended Retention':'archive','File Security':'file-search','Patch Management':'refresh-cw'};
   const on=new Set(['EPP','EDR','Agentic SOC','Patch Management','Compliance Packs']);
   const tg=n=>`<button type="button" class="tg" data-m="${n}" aria-pressed="${on.has(n)}"><span class="ti" aria-hidden="true">${ic(MI[n])}</span><span class="nm">${n}</span><span class="sw" aria-hidden="true"></span></button>`;
-  $('#core').innerHTML=CORE.map(tg).join('');$('#adds').innerHTML=ADDS.map(tg).join('');
+  fill($('#core'),()=>CORE.map(tg).join(''));fill($('#adds'),()=>ADDS.map(tg).join(''));
   const order=[...CORE,...ADDS],blocks=$('#blocks');
   const draw=(fresh)=>{const sel=order.filter(m=>on.has(m));
     blocks.innerHTML=sel.map(m=>`<div class="blk${CORE.includes(m)?' core':''}"${m===fresh?'':' style="animation:none"'}><span class="bi" aria-hidden="true">${ic(MI[m])}</span>${m}<em>Active</em></div>`).join('');
@@ -921,10 +924,10 @@ $('#track').innerHTML=CAPS.map(c=>`<article class="cpane"><div><span class="ic">
 /* ---------- MSSP network nodes ---------- */
 
 /* ---------- ops callouts ---------- */
-$('#pts').innerHTML=OPS.map((s,i)=>`<div class="pt ${i<4?'l':'r'}"><small aria-hidden="true"></small>${s}</div>`).join('');
+fill($('#pts'),()=>OPS.map((s,i)=>`<div class="pt ${i<4?'l':'r'}"><small aria-hidden="true"></small>${s}</div>`).join(''));
 
 /* ---------- industries ---------- */
-$('#ilist').innerHTML=INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span class="go">Learn More<span class="vh"> about ${n}</span></span></a>`).join('');
+fill($('#ilist'),()=>INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span class="go">Learn More<span class="vh"> about ${n}</span></span></a>`).join(''));
 
 /* ---------- reveal text ---------- */
 (function(){
