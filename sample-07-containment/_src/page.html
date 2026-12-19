@@ -47,18 +47,9 @@ p{max-width:65ch}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .15s}
-/* primary: an arrow disc parts from the end of the pill (it sits merged under the pill at rest) */
-.btn-k7{--arw:58px;background:none;color:#fff;position:relative;isolation:isolate;margin-right:var(--arw)}
-.btn-k7::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--k7);transition:background .15s}
-.btn-k7:hover::before{background:var(--k7-2)}
-.btn-k7 .bt{display:block}
-.btn-k7 .ba{position:absolute;top:0;right:0;z-index:-2;height:100%;aspect-ratio:1;border-radius:50%;background:var(--k7);color:#fff;display:grid;place-items:center;transform:translateX(-4px) scale(.82);transition:transform .28s cubic-bezier(.3,1.45,.5,1),background .15s}
-.btn-k7 .ba svg{width:20px;height:20px;stroke-width:2.2;transform:rotate(-45deg);opacity:0;transition:transform .28s cubic-bezier(.3,1.45,.5,1),opacity .12s}
-.btn-k7:hover .ba,.btn-k7:focus-visible .ba{transform:translateX(calc(100% + 6px))}
-.btn-k7:hover .ba svg,.btn-k7:focus-visible .ba svg{transform:none;opacity:1}
-.btn-k7:hover .ba{background:var(--k7-2)}
-/* touch and small screens: plain pill, no parting arrow */
-@media (max-width:1023px),(hover:none){.btn-k7{margin-right:0}.btn-k7 .ba{display:none}}
+/* primary: a plain orange pill; hover only deepens the colour */
+.btn-k7{background:var(--k7);color:#fff}
+.btn-k7:hover{background:var(--k7-2)}
 .btn-k7:active{transform:scale(.97)}
 .btn-line{border:1.5px solid var(--line-2);color:var(--text)}
 .btn-line:hover,.btn-line:focus-visible,.btn-line:active{background:var(--k7);border-color:var(--k7);color:#fff}
@@ -538,14 +529,14 @@ html.lenis,html.lenis body{height:auto}
 <main id="top">
 
 <!-- HERO -->
-<section class="pin hero" id="hero" data-len=".9" aria-labelledby="heroTitle">
+<section class="pin hero" id="hero" data-len=".6" aria-labelledby="heroTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="hero-grid">
       <div class="hero-copy" id="heroCopy">
         <p class="lockup"><svg class="mark" role="img" aria-label="K7"><use href="#k7mark"/></svg><span>Seventh Sense<sup>™</sup></span></p>
         <h1 id="heroTitle"><span class="l1"><span class="ln">Endpoint-To-SOC</span> <span class="ln">Security Platform</span></span> <span class="l2"><span class="ln">backed by a</span> <b class="ln">Single Accountable Partner</b></span></h1>
         <div class="hero-actions">
-          <a class="btn btn-k7" href="#platform"><span class="bt">Explore Platform</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span></a>
+          <a class="btn btn-k7" href="#platform">Explore Platform</a>
           <a class="btn btn-line" href="#modules">Request Trial</a>
         </div>
       </div>
@@ -555,7 +546,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- THE BUCK STOPS HERE -->
-<section class="pin" id="platform" data-len="1.8" aria-labelledby="buckTitle">
+<section class="pin" id="platform" data-len=".9" aria-labelledby="buckTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="buckTitle">The Buck <span class="o">Stops Here</span></h2></div>
     <div class="stage-body">
@@ -590,7 +581,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- COVERAGE -->
-<section class="pin" id="coverage" data-len="2.6" aria-labelledby="capTitle">
+<section class="pin" id="coverage" data-len="1.2" aria-labelledby="capTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="capTitle">Prevention, detection, <span class="o">and response</span></h2></div>
     <div class="stage-body track-wrap"><div class="track" id="track"></div></div>
@@ -598,7 +589,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- MODULES -->
-<section class="pin" id="modules" data-len="1" aria-labelledby="modTitle">
+<section class="pin" id="modules" data-len=".35" aria-labelledby="modTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="modTitle">Modular by <span class="o">Design</span></h2></div>
     <div class="stage-body mod">
@@ -614,14 +605,14 @@ html.lenis,html.lenis body{height:auto}
           <div class="con-side" aria-hidden="true"><span>Overview</span><span>Endpoints</span><span>Incidents</span><span class="on">Modules</span><span>Compliance</span></div>
           <div class="con-main"><p class="con-h">Running on every endpoint</p><div class="blocks" id="blocks"></div></div>
         </div>
-        <div class="con-foot"><a class="btn btn-k7" id="modTrial" href="#"><span class="bt">Request Trial with Selected</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span></a></div>
+        <div class="con-foot"><a class="btn btn-k7" id="modTrial" href="#">Request Trial with Selected</a></div>
       </div>
     </div>
   </div></div>
 </section>
 
 <!-- ONE PLATFORM -->
-<section class="pin" id="operations" data-len="1.6" aria-labelledby="opsTitle">
+<section class="pin" id="operations" data-len=".7" aria-labelledby="opsTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="opsTitle">One Platform. <span style="white-space:nowrap">One Operator.</span> <span class="o" style="white-space:nowrap">Every Endpoint.</span></h2></div>
     <div class="stage-body">
@@ -654,7 +645,7 @@ html.lenis,html.lenis body{height:auto}
 </div>
 
 <!-- INDUSTRIES -->
-<section class="pin" id="industries" data-len="1.3" aria-labelledby="indTitle">
+<section class="pin" id="industries" data-len=".35" aria-labelledby="indTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="indTitle">Built For <span class="o">Your Industry</span></h2></div>
     <div class="stage-body ilist" id="ilist"></div>
@@ -662,7 +653,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ACCOUNTABILITY -->
-<section class="pin" id="accountability" data-len="1.3" aria-labelledby="accTitle">
+<section class="pin" id="accountability" data-len=".45" aria-labelledby="accTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
     <div class="ttl"><h2 class="h2" id="accTitle">Security That <span class="o">Answers To You</span></h2></div>
     <div class="stage-body acc">
@@ -673,7 +664,7 @@ html.lenis,html.lenis body{height:auto}
           <p>We build cybersecurity around one responsibility: protecting our customers and being there when security matters most.</p>
           <p>When you trust K7 CyberSecurity, you gain a <strong>single accountable partner</strong> focused on <strong>customer-centricity, trust, and accountability</strong>.</p>
         </div>
-        <a class="btn btn-k7" href="#"><span class="bt">Learn More</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span><span class="vh"> about why K7</span></a>
+        <a class="btn btn-k7" href="#">Learn More<span class="vh"> about why K7</span></a>
       </div>
       <div class="vault" id="vault" role="img" aria-label="Data, operations, reputation and business continuity, all held by one accountable partner">
         <div class="ring r2"></div><div class="ring"></div>
@@ -688,7 +679,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- RESEARCH -->
-<section class="pin" id="research" data-len="1" aria-labelledby="resTitle">
+<section class="pin" id="research" data-len=".35" aria-labelledby="resTitle">
   <div class="stage"><div class="morph"></div><div class="stage-in">
   <div class="ttl"><h2 class="h2" id="resTitle">Globally Recognised <span class="o">Cyberthreat Research</span></h2></div>
   <div class="stage-body res-body">
@@ -739,7 +730,7 @@ html.lenis,html.lenis body{height:auto}
     <a class="f-brand" href="#top" aria-label="K7 CyberSecurity home, Security That Answers To You"><img class="f-logo" src="__LOGO_WHITE__" alt="" width="250" height="63"><span class="f-tag" id="fTag" aria-hidden="true">Security That Answers To You</span></a>
     <div class="f-cta">
       <a class="btn btn-line" href="#"><i data-lucide="headset"></i>Support</a>
-      <a class="btn btn-k7" href="#modules"><span class="bt">Request Trial</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span></a>
+      <a class="btn btn-k7" href="#modules">Request Trial</a>
     </div>
   </div>
   <nav class="f-cols" id="fCols" aria-label="Footer"></nav>
@@ -808,7 +799,7 @@ const ic=n=>`<i data-lucide="${n}"></i>`;
     <div class="top-cta"><a class="icon-btn" href="#" aria-label="Support" data-tip="Support"><i data-lucide="headset"></i></a><a class="btn btn-line btn-sm" href="#modules">Request Trial</a><button class="icon-btn" id="drX" type="button" aria-label="Close menu"><i data-lucide="x"></i></button></div></div>
     <div class="dr-body">${G.map(([n,i])=>`<div class="dr-pane" role="tabpanel" id="dp${i}" aria-labelledby="dt${i}">${paneHTML(n)}</div>`).join('')}
     <div class="dr-acc">${G.map(([n])=>{const intro=n.intro?`<div class="grp"><a class="grp-link" href="#">${n.intro.title}</a></div>`:'';
-      return `<details class="mm-item"><summary>${n.label}</summary><div class="mm-body">${intro}${n.groups.map(groupHTML).join('')}</div></details>`;}).join('')}<a class="btn btn-k7" href="#modules"><span class="bt">Request Trial</span><span class="ba" aria-hidden="true"><i data-lucide="arrow-right"></i></span></a></div></div>`);
+      return `<details class="mm-item"><summary>${n.label}</summary><div class="mm-body">${intro}${n.groups.map(groupHTML).join('')}</div></details>`;}).join('')}<a class="btn btn-k7" href="#modules">Request Trial</a></div></div>`);
   const tabs=[...inn.querySelectorAll('.dr-tabs .nav-link')],panes=[...inn.querySelectorAll('.dr-pane')];
   let cur=-1,isOpen=false,last=null;
   const show=i=>{cur=i;tabs.forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
@@ -999,7 +990,7 @@ fill($('#ilist'),()=>INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span clas
      larger size, moving exactly with the page. From a little before the panel locks until a quarter of
      the way through, it eases to its resting place: a Hermite curve that starts at the page's own speed
      and settles at zero, so the heading never jumps ahead of the scroll or stops dead when the panel locks. */
-  function title(s,raw){if(!s.ttl)return;const L=s.lay,e0=1/(1+s.len),R=vhp*(1+s.len),ra=e0*.7,rb=e0+(1-e0)*.25;
+  function title(s,raw){if(!s.ttl)return;const L=s.lay,e0=1/(1+s.len),R=vhp*(1+s.len),ra=e0*.55,rb=e0;
     const St=r=>r<e0?vhp-r*R:0;let e;
     if(raw<=ra)e=0;else if(raw>=rb)e=1;else{const D=rb-ra,t=(raw-ra)/D,t2=t*t,t3=t2*t,Ya=St(ra)+L.N+L.ty,Yb=L.N;
       const Y=(2*t3-3*t2+1)*Ya+(t3-2*t2+t)*(-R*D)+(-2*t3+3*t2)*Yb;e=cl(1-(Y-St(raw)-L.N)/L.ty);}
@@ -1014,7 +1005,7 @@ fill($('#ilist'),()=>INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span clas
       L.items.forEach(([el,dx])=>el.style.transform=`translateX(${(dx*e).toFixed(1)}px)`);
       $('#device').style.transform=`translateX(${(L.ddx*d).toFixed(1)}px)`;$('#device').style.opacity=(1-d).toFixed(3);return;}
     if(!stat){morph(s,seg(raw,0,e0*.4));title(s,raw);}
-    const q=stat?1:seg(p,.22,1);
+    const q=stat?1:seg(raw,e0*.8,1); /* content starts as the panel arrives, so any stop shows it */
     if(s.id==='platform'){const tok=$('#buckTok'),v=L.v||[...s.el.querySelectorAll('.vend')],cap=$('#passCap');
       /* the incident lands under each card and that card answers at the moment it lands; then it is passed on */
       const f=stat?4:Math.min(4,q*4.5),k=Math.min(4,Math.floor(f)),fr=f-k,mv=k<4&&fr>.2,uu=mv?ease((fr-.2)/.8):0;
@@ -1027,7 +1018,7 @@ fill($('#ilist'),()=>INDS.map(n=>`<a class="irow" href="#"><b>${n}</b><span clas
       if(!stat){const o=ease(seg(q,0,.1)).toFixed(3);s.el.querySelector('.vendors').style.opacity=o;cap.style.opacity=o;}return;}
     if(s.id==='coverage'){if(stat)return;const tr=$('#track'),qr=seg(seg(s.rr??raw,e0,1),.22,1);
       tr.style.opacity=ease(seg(q,0,.1)).toFixed(3);tr.style.transform=`translateX(${(-L.dist*ease(seg(qr,.08,1))).toFixed(1)}px)`;return;}
-    if(s.id==='modules'){if(!stat)spread([...s.el.querySelectorAll('.wl')],q*1.3);return;}
+    if(s.id==='modules'){if(!stat)spread([...s.el.querySelectorAll(".wl")],q*2.4);return;}
     if(s.id==='operations'){if(stat)return;const pts=[...s.el.querySelectorAll('.pt')],core=s.el.querySelector('.core-obj');
       const c=ease(seg(q,0,.16));core.style.opacity=c.toFixed(3);core.style.transform=`translate(-50%,-50%) scale(${(.6+.4*c).toFixed(3)}) rotate(${((1-c)*-40).toFixed(1)}deg)`;
       [0,4,1,5,2,6,3,7].forEach((idx,k)=>{const d=ease(seg(q,.12+k*.08,.3+k*.08)),p=pts[idx];

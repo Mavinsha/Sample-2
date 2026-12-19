@@ -68,11 +68,12 @@ self-contained HTML file so the team can open it and compare.
   the drawer; mobile keeps an icon trigger). The drawer's own bar repeats the header
   layout (logo, tabs, Support icon, Request Trial, X) so items stay in place; the pushed
   header hides its contents. Support is a headset icon next to Request Trial, not a text
-  item. Primary buttons: an arrow disc parts from the end of the pill on hover
-  (user-requested exception to the no-arrows rule, Sample 07 primary buttons only).
+  item. Primary buttons are plain orange pills (no arrow, no pop-out) on every screen.
   Outline buttons fill orange on hover/press. Footer tagline spans the logo's width.
-  Keep motion quick and low friction: no effect may delay a click or navigation.
-  Mobile/tablet (<1024px): primary buttons are plain pills (no arrow disc); the hero laptop is a
+  Keep motion quick and low friction: no effect may delay a click or navigation. Pinned sections
+  stay short (total hold about 4.5 screens) so touch, keyboard and scrollbar users are not slowed;
+  section content starts as its panel arrives, so any stop shows content, not just a heading.
+  Mobile/tablet (<1024px): the hero laptop is a
   faded backdrop at 20% opacity behind the copy; capabilities, buck vendors and research stats are
   swipe rows; modules use Core/Add-ons tabs with a pinned trial bar; operations shows four items
   plus "Show all"; footer columns fold into an accordion on phones.
