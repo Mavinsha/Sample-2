@@ -21,7 +21,8 @@ self-contained HTML file so the team can open it and compare.
 - **Fully responsive, no empty side space on wide screens.** Content runs edge to edge
   with a fluid gutter (`--gut: clamp(16px, 4.4vw, 112px)`), never a fixed max-width
   container. Above 1760px the page scales up with `html { zoom }` steps (`--z` holds
-  the factor; divide any `vh`-based heights by it). Check 390px, 1440px and 2560px,
+  the factor; divide any `vh`-based heights by it). Check 390px, 1440px and 2560px, plus short laptop screens (1366x657, 1280x600) where pinned
+  panels must fit their content,
   with no horizontal scroll at any width.
 - **Interactive.** Every sample includes the shared layer in `_shared/`
   (scroll reveals, reading-progress bar, magnetic buttons, count-up stats, swipeable
